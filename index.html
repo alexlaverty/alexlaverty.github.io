@@ -3,56 +3,109 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="An evidence-based 7-day longevity meal plan: heart healthy, blood-pressure lowering, diabetes and cancer protective. Lactose-free and low-legume.">
-<title>Longevity Protocol — 7-Day Meal Plan</title>
+<meta name="description" content="Longevity Protocol V2: an AFCD-quantified 7-day meal plan built around Mediterranean, DASH and Portfolio patterns. Low sodium, lactose-free, legume-free, no mackerel.">
+<title>Longevity Protocol V2 — 7-Day Meal Plan</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
 <style>
   :root{
-    --bg:#0d1412; --card:#17241f; --card2:#1d2d27; --line:#2a3d36;
-    --text:#e8f0ec; --muted:#9fb5ab; --accent:#5fd39b; --accent2:#f2c14e;
+    --bg:#0d1412; --bg2:#121c19; --card:#17241f; --card2:#1d2d27; --line:#2a3d36;
+    --text:#e8f0ec; --muted:#9fb5ab; --accent:#5fd39b; --accent2:#f2c14e; --danger:#ef7d57; --blue:#6fb7ff;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{width:100vw;height:100vh;overflow:hidden}
   body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.35;display:flex;flex-direction:column}
+
   .grid{flex:1;display:grid;grid-template-columns:repeat(7,1fr);min-height:0}
   .col{display:flex;flex-direction:column;border-right:1px solid var(--line);min-height:0;min-width:0}
   .col:last-child{border-right:none}
-  .head{padding:9px 11px 8px;border-bottom:1px solid var(--line);background:var(--card2)}
-  .head h2{font-size:clamp(14px,1.2vw,20px);font-weight:800}
-  .head p{font-size:clamp(9.5px,.68vw,12px);color:var(--accent);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+  .head{padding:9px 11px 8px;border-bottom:1px solid var(--line);background:var(--card2);display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+  .head h2{font-size:clamp(14px,1.15vw,19px);font-weight:800}
+  .head p{font-size:clamp(9px,.64vw,11.5px);color:var(--accent);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+  .head .dkcal{font-size:clamp(9px,.6vw,11px);color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
   .col.today .head{background:var(--accent)}
-  .col.today .head h2,.col.today .head p{color:#0d1412}
+  .col.today .head h2,.col.today .head p,.col.today .head .dkcal{color:#0d1412}
   .col.today{background:rgba(95,211,155,.04)}
+
   .meals{flex:1;display:flex;flex-direction:column;gap:6px;padding:6px;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   .meals::-webkit-scrollbar{width:5px}
   .meals::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
+
   .meal{flex:1 1 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 9px;display:flex;flex-direction:column;min-height:0;position:relative;cursor:help;outline:none;transition:border-color .15s}
   .meal.snack{flex:.68 1 0}
   .meal:hover,.meal:focus,.meal:focus-within{border-color:var(--accent);z-index:20}
   .when{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2px}
-  .when b{color:var(--accent2);font-size:clamp(10.5px,.76vw,13.5px);font-variant-numeric:tabular-nums}
-  .when span{font-size:clamp(8.5px,.58vw,10.5px);color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
-  .meal h3{font-size:clamp(11.5px,.86vw,15px);font-weight:700;margin-bottom:3px;line-height:1.25}
-  .meal ul{list-style:none;font-size:clamp(10px,.7vw,12.5px);color:#cfdcd5;line-height:1.32}
+  .when b{color:var(--accent2);font-size:clamp(10.5px,.74vw,13px);font-variant-numeric:tabular-nums}
+  .when span{font-size:clamp(8.5px,.56vw,10.5px);color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+  .meal h3{font-size:clamp(11.5px,.84vw,14.5px);font-weight:700;margin-bottom:3px;line-height:1.25}
+  .meal ul{list-style:none;font-size:clamp(10px,.69vw,12.5px);color:#cfdcd5;line-height:1.32}
   .meal li{padding-left:9px;position:relative;margin:1.5px 0}
   .meal li:before{content:"•";position:absolute;left:0;color:var(--muted)}
   .pairs{margin-top:auto;padding-top:5px;display:flex;flex-wrap:wrap;gap:3px}
-  .pairs span{font-size:clamp(8.5px,.57vw,10.5px);padding:1px 6px;border-radius:99px;color:var(--accent2);border:1px solid rgba(242,193,78,.4);background:rgba(242,193,78,.07)}
+  .pairs span{font-size:clamp(8.5px,.56vw,10.5px);padding:1px 6px;border-radius:99px;color:var(--accent2);border:1px solid rgba(242,193,78,.4);background:rgba(242,193,78,.07)}
 
   /* Hover benefit panel */
   .benefit{position:absolute;left:-1px;right:-1px;top:-1px;min-height:calc(100% + 2px);border-radius:10px;padding:10px 11px;background:linear-gradient(160deg,#1f3a2f,#13241d);border:1px solid var(--accent);
     opacity:0;visibility:hidden;transform:scale(.98);transition:opacity .16s,transform .16s,visibility .16s;z-index:25;pointer-events:none;
-    box-shadow:0 12px 32px rgba(0,0,0,.6)}
+    display:flex;flex-direction:column;gap:6px;box-shadow:0 12px 32px rgba(0,0,0,.62)}
   .meal.dinner .benefit{top:auto;bottom:-1px}
   .meal:hover .benefit,.meal:focus .benefit,.meal:focus-within .benefit{opacity:1;visibility:visible;transform:scale(1);pointer-events:auto}
-  .benefit h4{font-size:clamp(9.5px,.64vw,11.5px);text-transform:uppercase;letter-spacing:.07em;color:var(--accent);margin-bottom:5px}
-  .benefit p{font-size:clamp(10.5px,.72vw,13px);color:#e6f1eb;line-height:1.42}
+  .benefit h4{font-size:clamp(9.5px,.62vw,11px);text-transform:uppercase;letter-spacing:.07em;color:var(--accent)}
+  .benefit p{font-size:clamp(10px,.7vw,12.5px);color:#e6f1eb;line-height:1.4}
+  .benefit .mstats{margin-top:auto;padding-top:6px;border-top:1px dashed rgba(95,211,155,.3);font-size:clamp(9px,.6vw,11px);color:var(--accent2);font-variant-numeric:tabular-nums;display:flex;flex-wrap:wrap;gap:6px}
 
-  footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:5px 12px;border-top:1px solid var(--line);font-size:clamp(9px,.62vw,11.5px);color:var(--muted);flex-wrap:wrap}
+  /* Footer */
+  footer{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:5px 12px;border-top:1px solid var(--line);font-size:clamp(9px,.6vw,11px);color:var(--muted);flex-wrap:wrap;background:var(--bg2)}
   footer b{color:var(--text)}
   footer .brand{color:var(--accent);font-weight:700}
+  .factions{display:flex;gap:6px;align-items:center}
+  .fbtn{background:var(--card2);border:1px solid var(--line);color:var(--text);padding:3px 10px;border-radius:99px;cursor:pointer;font-family:inherit;font-size:clamp(9.5px,.64vw,11.5px);font-weight:600;transition:.15s;white-space:nowrap}
+  .fbtn:hover{border-color:var(--accent);color:var(--accent)}
+  .fbtn.primary{background:rgba(95,211,155,.14);border-color:rgba(95,211,155,.5);color:var(--accent)}
 
-  @media (max-width:900px){
+  /* Modal drawers */
+  .backdrop{position:fixed;inset:0;background:rgba(5,10,8,.76);backdrop-filter:blur(5px);z-index:100;display:none;align-items:center;justify-content:center;padding:20px}
+  .backdrop.open{display:flex}
+  .modal{background:var(--bg2);border:1px solid var(--line);border-radius:16px;width:min(1120px,96vw);max-height:90vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,.65)}
+  .mhead{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line);background:var(--card2)}
+  .mhead h2{font-size:19px}
+  .mhead p{font-size:12.5px;color:var(--muted)}
+  .xbtn{background:var(--card);border:1px solid var(--line);color:var(--text);width:32px;height:32px;border-radius:8px;cursor:pointer;font-size:18px;line-height:1}
+  .xbtn:hover{border-color:var(--accent);color:var(--accent)}
+  .mbody{padding:18px 20px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+
+  /* Dashboard */
+  .dtabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+  .dtab{background:var(--card);border:1px solid var(--line);color:var(--muted);padding:5px 11px;border-radius:8px;cursor:pointer;font-size:12.5px;font-weight:600;font-family:inherit}
+  .dtab.active{background:var(--accent);color:#0d1412;border-color:var(--accent)}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:16px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .kpi b{display:block;font-size:20px;color:var(--accent2);font-variant-numeric:tabular-nums}
+  .kpi span{font-size:11.5px;color:var(--muted)}
+  .kpi small{display:block;font-size:11px;color:var(--accent);margin-top:2px}
+  .ntable{width:100%;border-collapse:collapse;font-size:13px}
+  .ntable th,.ntable td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+  .ntable th{background:var(--card);color:var(--accent);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em}
+  .barwrap{width:130px;height:8px;background:var(--bg);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+  .bar{height:100%;border-radius:99px}
+  .st{font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;white-space:nowrap}
+  .st-ok{background:rgba(95,211,155,.15);color:var(--accent)}
+  .st-warn{background:rgba(242,193,78,.15);color:var(--accent2)}
+  .st-bad{background:rgba(239,125,87,.18);color:var(--danger)}
+  .notebox{margin-top:14px;background:var(--card);border-left:3px solid var(--accent);padding:11px 14px;border-radius:0 10px 10px 0;font-size:12.5px;color:#cfdcd5;line-height:1.5}
+  .notebox b{color:var(--text)}
+
+  /* Shopping & Prep */
+  .sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-bottom:16px}
+  .scard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .scard h3{font-size:14px;color:var(--accent);margin-bottom:6px}
+  .sitem{display:flex;gap:8px;align-items:flex-start;padding:3px 0;font-size:13px;color:#cfdcd5;cursor:pointer}
+  .sitem input{margin-top:3px;accent-color:var(--accent)}
+  .sitem.done span{text-decoration:line-through;color:var(--muted)}
+  .pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+  .pcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 13px;font-size:12.5px;color:#cfdcd5}
+  .pcard h4{font-size:13px;color:var(--accent2);margin-bottom:4px}
+
+  @media (max-width:950px){
     html,body{height:auto;overflow:auto}
     .grid{grid-template-columns:1fr}
     .col{border-right:none;border-bottom:1px solid var(--line)}
@@ -66,164 +119,475 @@
     .meal,.head{background:#fff!important;border-color:#bbb}
     .meal ul,.head h2,.head p,.meal h3{color:#111!important}
     .meals{overflow:visible}
-    .benefit{display:none}
+    .benefit,.factions,.backdrop{display:none!important}
   }
 </style>
 </head>
 <body>
 <div class="grid" id="grid"></div>
 <footer>
-  <span class="brand">🌿 Longevity Protocol · hover any meal for benefits</span>
-  <span>⏰ <b>07:00–18:30</b> · walk 10–15 min post-meal · veg/vinegar → protein → carbs last</span>
-  <span>☕ <b>08:00</b> 250 ml calcium/LF milk · 🍵 <b>10:30</b> green tea + lemon · 🌰 2 Brazil nuts · pinch iodised salt</span>
-  <span>💊 <b>AM:</b> D3, creatine · <b>Pre-lunch:</b> psyllium · <b>20:30:</b> magnesium</span>
+  <span class="brand">🌿 Longevity Protocol V2 · hover any meal for benefits &amp; nutrition</span>
+  <span>⏰ <b>07:00–18:30</b> · 1–3 filtered coffees &lt;12:00 w/ 250 ml Ca/LF milk · 2.5–3 L water · walk 10–15 min post-meal · lift 2–3×/wk</span>
+  <span>💊 <b>D3</b> (dose to bloods) · <b>creatine</b> 3–5 g · <b>psyllium/Mg</b> optional · 🚫 no alcohol, no antibacterial mouthwash</span>
+  <div class="factions">
+    <button class="fbtn primary" id="openDash">📊 Nutrition Dashboard</button>
+    <button class="fbtn" id="openShop">🛒 Shopping &amp; Safety</button>
+  </div>
 </footer>
 
+<!-- Nutrition Dashboard Modal -->
+<div class="backdrop" id="dashModal" role="dialog" aria-modal="true" aria-label="Nutrition Dashboard">
+  <div class="modal">
+    <div class="mhead">
+      <div><h2>📊 AFCD Nutrition Dashboard (41yo Male NRVs)</h2><p>Calculated from exact meal gram weights + daily 250 ml lactose-free/calcium milk. Tracks adequacy and Upper Limits (UL).</p></div>
+      <button class="xbtn" data-close="dashModal" aria-label="Close">×</button>
+    </div>
+    <div class="mbody" id="dashBody"></div>
+  </div>
+</div>
+
+<!-- Shopping & Safety Modal -->
+<div class="backdrop" id="shopModal" role="dialog" aria-modal="true" aria-label="Shopping List and Safety Notes">
+  <div class="modal">
+    <div class="mhead">
+      <div><h2>🛒 Weekly Shopping List &amp; Practical Safety Notes</h2><p>Ticks save automatically in your browser · Coles / Woolworths friendly · Low-sodium, lactose-free, legume-free</p></div>
+      <button class="xbtn" data-close="shopModal" aria-label="Close">×</button>
+    </div>
+    <div class="mbody" id="shopBody"></div>
+  </div>
+</div>
+
 <script>
+// Australian Food Composition Database (AFCD) / USDA reference values per 100g edible portion
+const DB = {
+  egg_whole:     {kcal:143,prot:12.6,sat:3.1,fib:0,epa:40,na:142,k:138,ca:56,mg:12,fe:1.8,zn:1.3,se:31,i:48,vitA:160,b1:0.04,b12:0.9,vitC:0,vitD:2.0,vitE:1.1,vitK:0.3,fol:47,chol:294},
+  egg_white:     {kcal:52, prot:10.9,sat:0,  fib:0,epa:0, na:166,k:163,ca:7, mg:11,fe:0.1,zn:0.03,se:20,i:3, vitA:0,  b1:0.01,b12:0.1,vitC:0,vitD:0,  vitE:0,  vitK:0,  fol:4, chol:1},
+  salmon_fresh:  {kcal:206,prot:22.1,sat:2.5,fib:0,epa:1800,na:59,k:384,ca:15,mg:30,fe:0.3,zn:0.4,se:41,i:24,vitA:50, b1:0.28,b12:3.2,vitC:0,vitD:11.0,vitE:2.0,vitK:0.5,fol:26,chol:90},
+  salmon_can_bn: {kcal:167,prot:23.2,sat:1.4,fib:0,epa:1450,na:75,k:370,ca:220,mg:32,fe:0.8,zn:0.9,se:38,i:35,vitA:40,b1:0.04,b12:4.5,vitC:0,vitD:13.0,vitE:1.2,vitK:0.2,fol:15,chol:85},
+  sardines_nas:  {kcal:185,prot:24.6,sat:1.5,fib:0,epa:1480,na:100,k:397,ca:382,mg:39,fe:2.9,zn:1.3,se:53,i:36,vitA:32,b1:0.08,b12:8.9,vitC:0,vitD:4.8,vitE:2.0,vitK:2.6,fol:10,chol:75},
+  ocean_trout:   {kcal:190,prot:21.5,sat:2.1,fib:0,epa:1500,na:55,k:420,ca:20,mg:31,fe:0.4,zn:0.5,se:36,i:20,vitA:45,b1:0.24,b12:4.0,vitC:0,vitD:10.5,vitE:1.8,vitK:0.2,fol:20,chol:82},
+  barramundi:    {kcal:110,prot:21.0,sat:0.6,fib:0,epa:450,na:65,k:360,ca:18,mg:28,fe:0.4,zn:0.5,se:35,i:25,vitA:20,b1:0.08,b12:1.8,vitC:0,vitD:3.0,vitE:0.6,vitK:0.1,fol:12,chol:65},
+  prawns:        {kcal:99, prot:24.0,sat:0.1,fib:0,epa:320,na:148,k:259,ca:70,mg:39,fe:0.5,zn:1.6,se:40,i:35,vitA:54,b1:0.03,b12:1.5,vitC:0,vitD:0.2,vitE:1.3,vitK:0.3,fol:19,chol:80},
+  mussels:       {kcal:172,prot:23.8,sat:0.8,fib:0,epa:780,na:240,k:268,ca:33,mg:37,fe:6.7,zn:2.7,se:65,i:95,vitA:91,b1:0.30,b12:24.0,vitC:8,vitD:0,  vitE:0.7,vitK:0.1,fol:76,chol:65},
+  chicken_br:    {kcal:165,prot:31.0,sat:1.0,fib:0,epa:40, na:65, k:256,ca:15,mg:29,fe:1.0,zn:1.0,se:27,i:6, vitA:9, b1:0.07,b12:0.3,vitC:0,vitD:0.1,vitE:0.3,vitK:0.3,fol:4, chol:85},
+  chicken_th:    {kcal:179,prot:24.8,sat:2.2,fib:0,epa:50, na:78, k:242,ca:12,mg:24,fe:1.3,zn:2.1,se:24,i:6, vitA:18,b1:0.09,b12:0.6,vitC:0,vitD:0.2,vitE:0.3,vitK:2.4,fol:8, chol:75},
+  pork_lean:     {kcal:143,prot:26.2,sat:1.2,fib:0,epa:15, na:58, k:420,ca:7, mg:28,fe:1.2,zn:2.6,se:36,i:5, vitA:2, b1:0.95,b12:0.7,vitC:0,vitD:0.5,vitE:0.3,vitK:0,  fol:5, chol:85},
+  lamb_lean:     {kcal:191,prot:28.3,sat:2.8,fib:0,epa:45, na:66, k:330,ca:10,mg:26,fe:2.2,zn:4.4,se:28,i:5, vitA:0, b1:0.11,b12:2.6,vitC:0,vitD:0.2,vitE:0.2,vitK:4.0,fol:18,chol:90},
+  lf_milk:       {kcal:48, prot:3.4, sat:0.9,fib:0,epa:0,  na:44, k:150,ca:125,mg:11,fe:0,  zn:0.4,se:3, i:22,vitA:35,b1:0.04,b12:0.5,vitC:0,vitD:0.1,vitE:0.05,vitK:0.2,fol:5,chol:16},
+  lf_yoghurt:    {kcal:65, prot:9.8, sat:0.5,fib:0,epa:0,  na:42, k:145,ca:120,mg:11,fe:0.1,zn:0.6,se:9, i:18,vitA:15,b1:0.04,b12:0.6,vitC:0,vitD:0,  vitE:0.03,vitK:0.2,fol:10,chol:15},
+  lf_kefir:      {kcal:52, prot:3.5, sat:1.0,fib:0,epa:0,  na:45, k:155,ca:125,mg:12,fe:0,  zn:0.4,se:4, i:20,vitA:32,b1:0.04,b12:0.4,vitC:0,vitD:0.1,vitE:0.05,vitK:0.2,fol:12,chol:15},
+  ca_oat_milk:   {kcal:46, prot:1.0, sat:0.2,fib:0.8,epa:0,na:42, k:110,ca:120,mg:10,fe:0.2,zn:0.2,se:1, i:0, vitA:0, b1:0.03,b12:0.4,vitC:0,vitD:0.75,vitE:0.1,vitK:0,  fol:5, chol:4},
+  parmesan:      {kcal:392,prot:35.8,sat:16.4,fib:0,epa:0, na:1200,k:125,ca:1180,mg:44,fe:0.8,zn:3.2,se:22,i:30,vitA:220,b1:0.04,b12:1.2,vitC:0,vitD:0.5,vitE:0.2,vitK:2.0,fol:7,chol:15},
+  oats_dry:      {kcal:379,prot:13.2,sat:1.2,fib:10.1,epa:0,na:6, k:362,ca:52,mg:138,fe:4.3,zn:3.6,se:28,i:0, vitA:0, b1:0.46,b12:0,  vitC:0,vitD:0,  vitE:0.4,vitK:2.0,fol:32,chol:40},
+  muesli_home:   {kcal:430,prot:15.0,sat:1.8,fib:9.5, epa:0,na:8, k:450,ca:75,mg:190,fe:4.8,zn:4.2,se:20,i:0, vitA:1, b1:0.42,b12:0,  vitC:0,vitD:0,  vitE:6.5,vitK:2.5,fol:45,chol:45},
+  rye_bread:     {kcal:245,prot:8.5, sat:0.5,fib:6.5, epa:0,na:340,k:180,ca:55,mg:48, fe:2.6,zn:1.3,se:25,i:40,vitA:0, b1:0.35,b12:0,  vitC:0,vitD:0,  vitE:0.3,vitK:1.2,fol:85,chol:15},
+  sourdough_wg:  {kcal:250,prot:9.0, sat:0.5,fib:5.5, epa:0,na:340,k:200,ca:60,mg:55, fe:2.4,zn:1.5,se:28,i:40,vitA:0, b1:0.32,b12:0,  vitC:0,vitD:0,  vitE:0.4,vitK:1.0,fol:80,chol:16},
+  quinoa_ck:     {kcal:120,prot:4.4, sat:0.2,fib:2.8, epa:0,na:7,  k:172,ca:17,mg:64, fe:1.5,zn:1.1,se:3, i:0, vitA:1, b1:0.11,b12:0,  vitC:0,vitD:0,  vitE:0.6,vitK:0,  fol:42,chol:23},
+  brown_rice_ck: {kcal:123,prot:2.7, sat:0.2,fib:1.6, epa:0,na:4,  k:86, ca:3, mg:39, fe:0.6,zn:0.7,se:8, i:0, vitA:0, b1:0.18,b12:0,  vitC:0,vitD:0,  vitE:0.2,vitK:0.2,fol:9, chol:9},
+  barley_ck:     {kcal:123,prot:2.3, sat:0.1,fib:3.8, epa:0,na:3,  k:93, ca:11,mg:22, fe:1.3,zn:0.8,se:9, i:0, vitA:1, b1:0.08,b12:0,  vitC:0,vitD:0,  vitE:0.01,vitK:0.8,fol:16,chol:14},
+  ww_pasta_ck:   {kcal:124,prot:5.3, sat:0.1,fib:4.5, epa:0,na:3,  k:44, ca:15,mg:30, fe:1.1,zn:0.8,se:26,i:0, vitA:0, b1:0.11,b12:0,  vitC:0,vitD:0,  vitE:0.3,vitK:0.7,fol:5, chol:12},
+  potato_ck:     {kcal:87, prot:1.9, sat:0.0,fib:2.0, epa:0,na:5,  k:379,ca:9, mg:22, fe:0.6,zn:0.3,se:0.3,i:2,vitA:0, b1:0.10,b12:0,  vitC:13,vitD:0,  vitE:0.01,vitK:2.0,fol:10,chol:14},
+  sweet_pot:     {kcal:90, prot:2.0, sat:0.0,fib:3.3, epa:0,na:36, k:475,ca:38,mg:27, fe:0.7,zn:0.3,se:0.2,i:2,vitA:961,b1:0.11,b12:0,  vitC:20,vitD:0,  vitE:0.7,vitK:2.3,fol:6, chol:13},
+  evoo:          {kcal:884,prot:0,   sat:13.8,fib:0,  epa:0,na:2,  k:1,  ca:1, mg:0,  fe:0.6,zn:0,  se:0, i:0, vitA:0, b1:0,   b12:0,  vitC:0,vitD:0,  vitE:14.4,vitK:60,fol:0, chol:0},
+  avocado:       {kcal:160,prot:2.0, sat:2.1,fib:6.7, epa:0,na:7,  k:485,ca:12,mg:29, fe:0.6,zn:0.6,se:0.4,i:0,vitA:7, b1:0.07,b12:0,  vitC:10,vitD:0,  vitE:2.1,vitK:21, fol:81,chol:14},
+  walnuts:       {kcal:654,prot:15.2,sat:6.1,fib:6.7, epa:0,na:2,  k:441,ca:98,mg:158,fe:2.9,zn:3.1,se:5, i:0, vitA:1, b1:0.34,b12:0,  vitC:1,vitD:0,  vitE:0.7,vitK:2.7,fol:98,chol:39},
+  almonds:       {kcal:579,prot:21.2,sat:3.8,fib:12.5,epa:0,na:1,  k:733,ca:269,mg:270,fe:3.7,zn:3.1,se:4,i:0, vitA:0, b1:0.21,b12:0,  vitC:0,vitD:0,  vitE:25.6,vitK:0, fol:44,chol:52},
+  pumpkin_seeds: {kcal:559,prot:30.2,sat:8.7,fib:6.0, epa:0,na:7,  k:809,ca:46,mg:592,fe:8.8,zn:7.8,se:9, i:0, vitA:1, b1:0.27,b12:0,  vitC:2,vitD:0,  vitE:2.2,vitK:7.3,fol:58,chol:63},
+  sunflower_s:   {kcal:584,prot:20.8,sat:4.5,fib:8.6, epa:0,na:9,  k:645,ca:78,mg:325,fe:5.3,zn:5.0,se:53,i:0, vitA:3, b1:1.48,b12:0,  vitC:1,vitD:0,  vitE:35.2,vitK:0, fol:227,chol:55},
+  chia:          {kcal:486,prot:16.5,sat:3.3,fib:34.4,epa:0,na:16, k:407,ca:631,mg:335,fe:7.7,zn:4.6,se:55,i:0,vitA:5, b1:0.62,b12:0,  vitC:2,vitD:0,  vitE:0.5,vitK:0,  fol:49,chol:0},
+  flax:          {kcal:534,prot:18.3,sat:3.7,fib:27.3,epa:0,na:30, k:813,ca:255,mg:392,fe:5.7,zn:4.3,se:25,i:0,vitA:0, b1:1.64,b12:0,  vitC:1,vitD:0,  vitE:0.3,vitK:4.3,fol:87,chol:79},
+  hemp:          {kcal:553,prot:31.6,sat:4.6,fib:4.0, epa:0,na:5,  k:1200,ca:70,mg:700,fe:8.0,zn:9.9,se:10,i:0,vitA:1, b1:1.28,b12:0,  vitC:1,vitD:0,  vitE:0.8,vitK:0,  fol:110,chol:0},
+  tahini:        {kcal:595,prot:17.0,sat:7.5,fib:9.3, epa:0,na:35, k:414,ca:426,mg:95,fe:9.0,zn:4.6,se:34,i:0, vitA:3, b1:1.22,b12:0,  vitC:0,vitD:0,  vitE:0.3,vitK:0,  fol:98,chol:26},
+  dark_choc:     {kcal:598,prot:7.8, sat:24.5,fib:10.9,epa:0,na:20,k:715,ca:73,mg:228,fe:11.9,zn:3.3,se:7,i:0, vitA:2, b1:0.03,b12:0.3,vitC:0,vitD:0,  vitE:0.6,vitK:7.3,fol:10,chol:46},
+  coconut_lt:    {kcal:70, prot:0.7, sat:6.0,fib:0,   epa:0,na:15, k:110,ca:10,mg:20, fe:0.8,zn:0.3,se:2, i:0, vitA:0, b1:0.01,b12:0,  vitC:1,vitD:0,  vitE:0,  vitK:0,  fol:6, chol:3},
+  rocket:        {kcal:25, prot:2.6, sat:0.1,fib:1.6, epa:0,na:27, k:369,ca:160,mg:47,fe:1.5,zn:0.5,se:0.3,i:2,vitA:119,b1:0.04,b12:0, vitC:15,vitD:0,  vitE:0.4,vitK:109,fol:97,chol:15},
+  spinach:       {kcal:23, prot:2.9, sat:0.1,fib:2.2, epa:0,na:79, k:558,ca:99, mg:79,fe:2.7,zn:0.5,se:1,  i:2,vitA:469,b1:0.08,b12:0, vitC:28,vitD:0,  vitE:2.0,vitK:483,fol:194,chol:19},
+  kale:          {kcal:35, prot:2.9, sat:0.2,fib:4.1, epa:0,na:53, k:348,ca:254,mg:33,fe:1.6,zn:0.4,se:1,  i:2,vitA:241,b1:0.11,b12:0, vitC:93,vitD:0,  vitE:0.7,vitK:390,fol:62,chol:0.8},
+  bok_choy:      {kcal:13, prot:1.5, sat:0,  fib:1.0, epa:0,na:65, k:252,ca:105,mg:19,fe:0.8,zn:0.2,se:0.5,i:2,vitA:223,b1:0.04,b12:0, vitC:45,vitD:0,  vitE:0.1,vitK:45, fol:66,chol:6},
+  broccoli:      {kcal:34, prot:2.8, sat:0.1,fib:2.6, epa:0,na:33, k:316,ca:47, mg:21,fe:0.7,zn:0.4,se:2.5,i:2,vitA:31, b1:0.07,b12:0, vitC:89,vitD:0,  vitE:0.8,vitK:102,fol:63,chol:19},
+  broc_sprouts:  {kcal:35, prot:3.0, sat:0,  fib:4.0, epa:0,na:25, k:280,ca:55, mg:25,fe:1.0,zn:0.5,se:2,  i:1,vitA:30, b1:0.07,b12:0, vitC:60,vitD:0,  vitE:0.6,vitK:80, fol:70,chol:15},
+  cauliflower:   {kcal:25, prot:1.9, sat:0.1,fib:2.0, epa:0,na:30, k:299,ca:22, mg:15,fe:0.4,zn:0.3,se:0.6,i:1,vitA:0,  b1:0.05,b12:0, vitC:48,vitD:0,  vitE:0.1,vitK:16, fol:57,chol:44},
+  brussels:      {kcal:43, prot:3.4, sat:0.1,fib:3.8, epa:0,na:25, k:389,ca:42, mg:23,fe:1.4,zn:0.4,se:1.6,i:2,vitA:38, b1:0.14,b12:0, vitC:85,vitD:0,  vitE:0.9,vitK:177,fol:61,chol:19},
+  red_cabbage:   {kcal:31, prot:1.4, sat:0,  fib:2.1, epa:0,na:27, k:243,ca:45, mg:16,fe:0.8,zn:0.2,se:0.6,i:1,vitA:56, b1:0.06,b12:0, vitC:57,vitD:0,  vitE:0.1,vitK:38, fol:18,chol:17},
+  beetroot:      {kcal:44, prot:1.7, sat:0,  fib:2.0, epa:0,na:77, k:305,ca:16, mg:23,fe:0.8,zn:0.4,se:0.7,i:1,vitA:2,  b1:0.03,b12:0, vitC:4, vitD:0,  vitE:0.04,vitK:0.2,fol:80,chol:6},
+  tomato:        {kcal:18, prot:0.9, sat:0,  fib:1.2, epa:0,na:5,  k:237,ca:10, mg:11,fe:0.3,zn:0.2,se:0,  i:1,vitA:42, b1:0.04,b12:0, vitC:14,vitD:0,  vitE:0.5,vitK:7.9,fol:15,chol:7},
+  passata:       {kcal:28, prot:1.4, sat:0,  fib:1.6, epa:0,na:15, k:340,ca:18, mg:18,fe:0.7,zn:0.3,se:0.5,i:1,vitA:55, b1:0.05,b12:0, vitC:16,vitD:0,  vitE:1.2,vitK:5.0,fol:18,chol:12},
+  capsicum:      {kcal:31, prot:1.0, sat:0,  fib:2.1, epa:0,na:4,  k:211,ca:7,  mg:12,fe:0.4,zn:0.3,se:0.1,i:1,vitA:157,b1:0.05,b12:0, vitC:128,vitD:0, vitE:1.6,vitK:4.9,fol:46,chol:6},
+  carrot:        {kcal:41, prot:0.9, sat:0,  fib:2.8, epa:0,na:69, k:320,ca:33, mg:12,fe:0.3,zn:0.2,se:0.1,i:1,vitA:835,b1:0.07,b12:0, vitC:6, vitD:0,  vitE:0.7,vitK:13, fol:19,chol:9},
+  mushrooms:     {kcal:28, prot:3.1, sat:0.1,fib:1.5, epa:0,na:5,  k:318,ca:3,  mg:11,fe:0.5,zn:0.6,se:12, i:1,vitA:0,  b1:0.08,b12:0, vitC:2, vitD:0.2,vitE:0.01,vitK:0, fol:17,chol:17},
+  mushrooms_uv:  {kcal:28, prot:3.1, sat:0.1,fib:1.5, epa:0,na:5,  k:318,ca:3,  mg:11,fe:0.5,zn:0.6,se:12, i:1,vitA:0,  b1:0.08,b12:0, vitC:2, vitD:5.0,vitE:0.01,vitK:0, fol:17,chol:17},
+  asparagus:     {kcal:20, prot:2.2, sat:0,  fib:2.1, epa:0,na:2,  k:202,ca:24, mg:14,fe:2.1,zn:0.5,se:2.3,i:1,vitA:38, b1:0.14,b12:0, vitC:6, vitD:0,  vitE:1.1,vitK:42, fol:52,chol:16},
+  zucchini:      {kcal:17, prot:1.2, sat:0,  fib:1.0, epa:0,na:8,  k:261,ca:16, mg:18,fe:0.4,zn:0.3,se:0.2,i:1,vitA:10, b1:0.05,b12:0, vitC:18,vitD:0,  vitE:0.1,vitK:4.3,fol:24,chol:10},
+  pumpkin:       {kcal:26, prot:1.0, sat:0,  fib:1.5, epa:0,na:1,  k:340,ca:21, mg:12,fe:0.8,zn:0.3,se:0.3,i:1,vitA:426,b1:0.05,b12:0, vitC:9, vitD:0,  vitE:1.1,vitK:1.1,fol:16,chol:8},
+  cucumber:      {kcal:15, prot:0.7, sat:0,  fib:0.5, epa:0,na:2,  k:147,ca:16, mg:13,fe:0.3,zn:0.2,se:0.3,i:1,vitA:5,  b1:0.03,b12:0, vitC:3, vitD:0,  vitE:0.03,vitK:16,fol:7, chol:6},
+  lettuce:       {kcal:15, prot:1.4, sat:0,  fib:1.3, epa:0,na:10, k:240,ca:35, mg:13,fe:1.0,zn:0.2,se:0.4,i:1,vitA:166,b1:0.06,b12:0, vitC:4, vitD:0,  vitE:0.2,vitK:102,fol:73,chol:10},
+  onion_leek:    {kcal:40, prot:1.1, sat:0,  fib:1.7, epa:0,na:4,  k:146,ca:23, mg:10,fe:0.2,zn:0.2,se:0.5,i:1,vitA:0,  b1:0.05,b12:0, vitC:7, vitD:0,  vitE:0.02,vitK:0.4,fol:19,chol:6},
+  parsley:       {kcal:36, prot:3.0, sat:0.1,fib:3.3, epa:0,na:56, k:554,ca:138,mg:50,fe:6.2,zn:1.1,se:0.1,i:2,vitA:421,b1:0.09,b12:0, vitC:133,vitD:0, vitE:0.8,vitK:1640,fol:152,chol:13},
+  eggplant_dip:  {kcal:120,prot:2.5, sat:1.4,fib:3.5, epa:0,na:140,k:230,ca:75, mg:25,fe:1.5,zn:0.8,se:5,  i:0,vitA:2,  b1:0.18,b12:0, vitC:4, vitD:0,  vitE:1.5,vitK:5,  fol:25,chol:10},
+  sauerkraut:    {kcal:19, prot:0.9, sat:0,  fib:2.9, epa:0,na:550,k:170,ca:30, mg:13,fe:1.5,zn:0.2,se:0.6,i:1,vitA:1,  b1:0.02,b12:0, vitC:15,vitD:0,  vitE:0.1,vitK:13, fol:24,chol:10},
+  kimchi:        {kcal:18, prot:1.1, sat:0,  fib:1.6, epa:0,na:498,k:151,ca:33, mg:14,fe:2.5,zn:0.2,se:0.5,i:2,vitA:5,  b1:0.04,b12:0, vitC:21,vitD:0,  vitE:0.1,vitK:44, fol:52,chol:14},
+  nori_sheet:    {kcal:300,prot:40.0,sat:0,  fib:35.0,epa:0,na:500,k:2200,ca:280,mg:300,fe:18,zn:4.0,se:7,i:1600,vitA:250,b1:0.5,b12:30,vitC:100,vitD:0,vitE:1.0,vitK:10,fol:140,chol:0},
+  olives_rinse:  {kcal:145,prot:1.0, sat:2.0,fib:3.3, epa:0,na:650,k:42, ca:52, mg:11,fe:0.5,zn:0.1,se:1,  i:0,vitA:20, b1:0.02,b12:0, vitC:0, vitD:0,  vitE:3.8,vitK:1.4,fol:3, chol:10},
+  berries:       {kcal:52, prot:0.9, sat:0,  fib:4.0, epa:0,na:1,  k:120,ca:14, mg:12,fe:0.5,zn:0.3,se:0.1,i:1,vitA:3,  b1:0.03,b12:0, vitC:18,vitD:0,  vitE:0.7,vitK:14, fol:14,chol:9},
+  strawberries:  {kcal:32, prot:0.7, sat:0,  fib:2.0, epa:0,na:1,  k:153,ca:16, mg:13,fe:0.4,zn:0.1,se:0.4,i:1,vitA:1,  b1:0.02,b12:0, vitC:59,vitD:0,  vitE:0.3,vitK:2.2,fol:24,chol:6},
+  kiwifruit:     {kcal:61, prot:1.1, sat:0,  fib:3.0, epa:0,na:3,  k:312,ca:34, mg:17,fe:0.3,zn:0.1,se:0.2,i:1,vitA:4,  b1:0.03,b12:0, vitC:93,vitD:0,  vitE:1.5,vitK:40, fol:25,chol:8},
+  orange:        {kcal:47, prot:0.9, sat:0,  fib:2.4, epa:0,na:0,  k:181,ca:40, mg:10,fe:0.1,zn:0.1,se:0.5,i:1,vitA:11, b1:0.09,b12:0, vitC:53,vitD:0,  vitE:0.2,vitK:0,  fol:30,chol:8},
+  pomegranate:   {kcal:83, prot:1.7, sat:0.1,fib:4.0, epa:0,na:3,  k:236,ca:10, mg:12,fe:0.3,zn:0.4,se:0.5,i:0,vitA:0,  b1:0.07,b12:0, vitC:10,vitD:0,  vitE:0.6,vitK:16, fol:38,chol:8},
+  lemon_juice:   {kcal:22, prot:0.4, sat:0,  fib:0.3, epa:0,na:1,  k:103,ca:6,  mg:6, fe:0.1,zn:0.1,se:0.1,i:0,vitA:0,  b1:0.02,b12:0, vitC:39,vitD:0,  vitE:0.15,vitK:0, fol:20,chol:5}
+};
+
+const DAILY_MILK = [['lf_milk',250]];
+const PLANT_MAP = {
+  oats_dry:'oats', muesli_home:'oats', rye_bread:'rye', sourdough_wg:'wheat', ww_pasta_ck:'wheat',
+  quinoa_ck:'quinoa', brown_rice_ck:'brown_rice', barley_ck:'barley', potato_ck:'potato', sweet_pot:'sweet_potato',
+  evoo:'olive', olives_rinse:'olive', avocado:'avocado', walnuts:'walnut', almonds:'almond',
+  pumpkin_seeds:'pumpkin_seed', sunflower_s:'sunflower_seed', chia:'chia', flax:'flax', hemp:'hemp',
+  tahini:'sesame', dark_choc:'cacao', rocket:'rocket', spinach:'spinach', kale:'kale', bok_choy:'bok_choy',
+  broccoli:'broccoli', broc_sprouts:'broccoli', cauliflower:'cauliflower', brussels:'brussels',
+  red_cabbage:'cabbage', sauerkraut:'cabbage', kimchi:'napa_cabbage', beetroot:'beetroot',
+  tomato:'tomato', passata:'tomato', capsicum:'capsicum', carrot:'carrot',
+  mushrooms:'mushroom', mushrooms_uv:'mushroom', asparagus:'asparagus', zucchini:'zucchini',
+  pumpkin:'pumpkin', cucumber:'cucumber', lettuce:'lettuce', onion_leek:'allium', parsley:'parsley',
+  eggplant_dip:'eggplant', nori_sheet:'nori', berries:'blueberry', strawberries:'strawberry',
+  kiwifruit:'kiwifruit', orange:'orange', pomegranate:'pomegranate', lemon_juice:'lemon'
+};
+
 const days = [
  {name:'Monday', theme:'Nitric Oxide', meals:[
   {t:'07:00',k:'Breakfast',n:'Golden turmeric scramble',
-   i:['3 eggs + spinach + cherry tomatoes in EVOO','½ tsp turmeric + black pepper','2 slices rye sourdough, ½ avocado','1 tbsp pumpkin seeds'],
-   p:['Turmeric + pepper + fat','Tomato + EVOO'],
-   b:'About 35 g of protein to keep your muscle and keep blood sugar steady until lunch. Curcumin from turmeric is anti-inflammatory, and pepper and olive oil make it absorbable. Cooked tomato in olive oil gives you lycopene, linked to prostate protection. Egg yolks help you absorb the lutein in spinach, which protects your eyes, and give you about 450 mg of choline for liver and brain health.'},
+   i:['2 whole eggs + 2 whites, rocket & cherry tomatoes in EVOO','½ tsp turmeric + fresh black pepper','2 slices rye sourdough, ½ avocado','1 tbsp pumpkin seeds, parsley'],
+   p:['Low-oxalate rocket','Tomato + EVOO'],
+   g:[['egg_whole',100],['egg_white',66],['rocket',40],['tomato',80],['evoo',15],['rye_bread',80],['avocado',75],['pumpkin_seeds',15],['parsley',10]],
+   b:'High-protein start (~36 g) using 2 whole eggs plus 2 whites to keep choline strong while moderating yolk cholesterol. Swapping spinach for rocket keeps oxalates low while still supplying dietary nitrate. Cooked tomato in EVOO boosts lycopene uptake. Piperine increases curcumin absorption, though human clinical outcomes at culinary doses remain modest.'},
   {t:'12:30',k:'Lunch',n:'Nitrate power bowl + salmon',
-   i:['Rocket, spinach, roast beetroot','120 g canned salmon (with bones)','¾ cup cooled quinoa, walnuts, pumpkin seeds','Broccoli sprouts, pomegranate, lemon-EVOO'],
-   p:['Nitrate + vit C','Iron + lemon'],
-   b:'Beetroot and rocket are loaded with nitrate, which your body turns into nitric oxide. That relaxes your arteries and can lower systolic pressure by around 4–5 mmHg. Salmon gives you omega-3 for your heart, and its soft bones give you calcium and vitamin D together. Broccoli sprouts are the richest source of sulforaphane, which switches on your detox and anti-cancer pathways.'},
-  {t:'15:30',k:'Snack',n:'Yoghurt, berries & nuts',
-   i:['150 g lactose-free Greek yoghurt + berries','20 g almonds, 2 Brazil nuts','Hibiscus tea'],
+   i:['Rocket, roast beetroot, broccoli sprouts','120 g no-added-salt canned salmon (with bones)','¾ cup cooled quinoa, walnuts, pumpkin seeds','Pomegranate, lemon-EVOO dressing'],
+   p:['Nitrate greens','Calcium bones + D flesh'],
+   g:[['rocket',60],['beetroot',100],['salmon_can_bn',120],['quinoa_ck',130],['walnuts',15],['pumpkin_seeds',15],['broc_sprouts',30],['pomegranate',40],['evoo',15],['lemon_juice',20]],
+   b:'Rocket and beetroot supply dietary nitrate, which oral bacteria convert to vessel-relaxing nitric oxide (avoid antibacterial mouthwash). No-added-salt tinned salmon keeps sodium low while its soft bones provide calcium and the fish flesh supplies vitamin D and EPA+DHA. Raw broccoli sprouts contain glucoraphanin plus active myrosinase, supporting cellular defence pathways.'},
+  {t:'15:30',k:'Snack',n:'Yoghurt, berries & flax',
+   i:['150 g lactose-free Greek yoghurt + mixed berries','20 g almonds, 1 tbsp ground flaxseed','Hibiscus tea'],
    p:['Probiotic + polyphenols'],
-   b:'Live yoghurt cultures feed your gut microbiome and add about 170 mg of calcium. Berry anthocyanins protect your blood vessels. Two Brazil nuts cover your whole day of selenium. Hibiscus tea has been shown in trials to lower blood pressure.'},
+   g:[['lf_yoghurt',150],['berries',120],['almonds',20],['flax',10]],
+   b:'Calcium paired with almonds helps bind oxalate in the gut, lowering kidney-stone risk. Live yoghurt cultures and berry anthocyanins support gut and vascular health. Ground flax adds ALA omega-3, fibre and lignans. Hibiscus tea shows modest blood-pressure reductions in human trials, though effects vary.'},
   {t:'18:00',k:'Dinner',n:'Garlic-ginger chicken stir-fry',
-   i:['150 g chicken, shiitake, bok choy, capsicum','Broccoli steamed 3 min + mustard powder','¾ cup cooled-reheated brown rice','2 kiwifruit'],
-   p:['Broccoli + mustard','Garlic: crush, wait 10 min'],
-   b:'Lean protein to repair muscle overnight. Mustard powder adds back the enzyme that cooking destroys in broccoli, roughly quadrupling the anti-cancer sulforaphane you absorb. Crushed, rested garlic keeps its allicin, which is good for your arteries. Reheated, cooled rice has resistant starch for a smaller glucose spike. Kiwifruit give about 140 mg of vitamin C and help you sleep and lower blood pressure.'}
+   i:['150 g chicken breast, shiitake, bok choy, capsicum','Broccoli steamed 3 min + mustard powder','¾ cup frozen-then-reheated brown rice','2 kiwifruit (no soy/tamari)'],
+   p:['Broccoli + mustard','Rice frozen safely'],
+   g:[['chicken_br',150],['mushrooms',80],['bok_choy',100],['capsicum',80],['broccoli',100],['brown_rice_ck',140],['evoo',15],['kiwifruit',150]],
+   b:'Lean evening protein with very low sodium (seasoned with garlic, ginger and lemon instead of soy sauce). Bok choy adds low-oxalate, well-absorbed calcium. Adding mustard powder supplies myrosinase to improve sulforaphane formation in cooked broccoli. Freezing cooled rice prevents Bacillus cereus risk. Small human studies suggest kiwifruit may modestly support blood pressure and sleep.'}
  ]},
  {name:'Tuesday', theme:'Fibre & Gut', meals:[
   {t:'07:00',k:'Breakfast',n:'Beta-glucan overnight oats',
-   i:['60 g oats in lactose-free kefir + Greek yoghurt','Chia, ground flax, blueberries','Walnuts, pumpkin seeds, Ceylon cinnamon','2 boiled eggs on the side'],
-   p:['Probiotic + prebiotic'],
-   b:'Oat beta-glucan forms a gel in your gut that lowers LDL cholesterol and slows sugar absorption. Kefir provides many strains of live bacteria and the oats feed them. Together they build a healthier microbiome and lower inflammation. Ground flax gives you lignans, linked to cancer protection and lower blood pressure, plus plant omega-3. About 40 g of protein in total.'},
-  {t:'12:30',k:'Lunch',n:'Sardine smash + Greek salad',
-   i:['Salad first: tomato, cucumber, olives, onion, vinegar','1 tin sardines, lemon, capers, parsley','On 2 slices wholegrain sourdough + rocket'],
-   p:['Bones: calcium + vit D','Vinegar first'],
-   b:'Sardines are one of the healthiest foods in the sea. Each tin gives about 1.5 g of omega-3, about 350 mg of calcium from the soft bones, vitamin D, B12 and selenium, and they\'re low in mercury. Eating the vinegar salad first slows your stomach emptying and reduces the blood sugar rise from the bread by around 20–30%.'},
-  {t:'15:30',k:'Snack',n:'Dark choc & seeds',
+   i:['60 g rolled oats in 150 ml LF kefir + 150 g LF yoghurt','1 tbsp chia, 1 tbsp ground flax, blueberries','Walnuts, pumpkin seeds, Ceylon cinnamon'],
+   p:['Beta-glucan lowers LDL','Synbiotic'],
+   g:[['oats_dry',60],['lf_kefir',150],['lf_yoghurt',150],['chia',10],['flax',10],['berries',100],['walnuts',15],['pumpkin_seeds',15]],
+   b:'Zero eggs needed here — kefir, Greek yoghurt, oats and seeds already deliver ~33 g protein and ~460 mg calcium. Oat beta-glucan has strong clinical evidence for lowering LDL cholesterol and moderating post-meal glucose. Kefir supplies diverse live microbes while oats, chia and ground flax feed butyrate-producing gut bacteria.'},
+  {t:'12:30',k:'Lunch',n:'Low-salt sardine smash + Greek salad',
+   i:['Salad first: tomato, cucumber, 3 rinsed olives, red onion, vinegar','110 g no-added-salt sardines (rinsed), lemon, parsley','2 slices wholegrain sourdough + rocket (no capers)'],
+   p:['Bones: Ca · Flesh: EPA+DHA','Veg/vinegar first'],
+   g:[['sardines_nas',110],['tomato',120],['cucumber',80],['olives_rinse',15],['onion_leek',30],['rocket',50],['sourdough_wg',80],['evoo',15],['parsley',15],['lemon_juice',15]],
+   b:'Dropping capers and rinsing 3 olives keeps this classic Mediterranean lunch genuinely low in sodium (~490 mg). No-added-salt sardines give ~1.6 g EPA+DHA, ~420 mg calcium from soft bones, vitamin D and B12 with minimal mercury. Eating the vinegar-dressed salad before bread may modestly blunt the post-meal glucose rise.'},
+  {t:'15:30',k:'Snack',n:'Dark choc, pumpkin seeds & orange',
    i:['20 g 85% dark chocolate','25 g pumpkin seeds, 1 orange'],
-   p:['Seed iron + vit C'],
-   b:'Cocoa flavanols improve how flexible your arteries are and support blood flow. Pumpkin seeds give about 150 mg of magnesium and 2.5 mg of zinc, both important for insulin sensitivity and blood pressure. Vitamin C from the orange helps you absorb the seeds\' iron.'},
-  {t:'18:00',k:'Dinner',n:'Beef & mushroom ragù',
-   i:['50/50 lean beef + mushroom, garlic, rosemary','Passata simmered in EVOO 20+ min','1 cup al dente wholemeal pasta + zucchini','Rocket salad first · parmesan · 2 kiwifruit'],
-   p:['Heme iron + tomato','Cooked tomato + EVOO'],
-   b:'Lean beef gives you highly absorbable iron, zinc and B12. Mixing it 50/50 with mushrooms halves the red meat, which lowers bowel cancer risk, and adds ergothioneine, a longevity-linked antioxidant. Slow-cooked tomato in olive oil gives you plenty of lycopene. Pasta cooked al dente has a lower glycaemic index. Parmesan adds calcium and is naturally lactose-free.'}
+   p:['Flavanols + magnesium'],
+   g:[['dark_choc',20],['pumpkin_seeds',25],['orange',140]],
+   b:'Cocoa flavanols support endothelial function and blood flow (the COSMOS trial linked cocoa flavanol extract to fewer cardiovascular deaths as a secondary outcome). Pumpkin seeds add ~150 mg magnesium and ~2 mg zinc, while whole orange supplies vitamin C and flavanones.'},
+  {t:'18:00',k:'Dinner',n:'Lean pork & mushroom ragù',
+   i:['85 g lean pork mince + 150 g finely chopped mushrooms','Passata simmered in EVOO with garlic, carrot, rosemary','1 cup al dente wholemeal pasta + zucchini ribbons','Rocket salad first · 10 g parmesan · 2 kiwifruit'],
+   p:['Pork: top Vitamin B1','Cooked tomato + EVOO'],
+   g:[['pork_lean',85],['mushrooms',150],['passata',220],['carrot',50],['onion_leek',40],['ww_pasta_ck',150],['zucchini',100],['rocket',50],['evoo',15],['parmesan',10],['kiwifruit',150]],
+   b:'Swapping to a 50/50 lean pork and mushroom blend makes this your richest thiamine (Vitamin B1) meal while keeping red meat modest (only ~195 g cooked all week). Mushrooms add ergothioneine and B vitamins. Slow-cooked passata with EVOO enhances lycopene availability, and al dente wholemeal pasta keeps the glycaemic response steady.'}
  ]},
- {name:'Wednesday', theme:'Cancer Shield', meals:[
-  {t:'07:00',k:'Breakfast',n:'Smoked salmon & poached eggs',
-   i:['3 poached eggs, 60 g smoked salmon','½ avocado, dill, lemon on 2 slices rye','Kale sautéed in EVOO + garlic'],
-   p:['Kale + avocado fat'],
-   b:'A breakfast of about 40 g of protein and omega-3 that sets steady energy and appetite for the day. Eggs and salmon give you choline, vitamin D, B12 and selenium. Kale cooked in olive oil and eaten with avocado releases its fat-soluble vitamin K, beta-carotene and lutein. Vitamin K helps put calcium into bone rather than artery walls.'},
-  {t:'12:30',k:'Lunch',n:'Rainbow slaw + chicken',
-   i:['Red cabbage + kale, chopped & rested 40 min','Carrot, capsicum, sunflower seeds, sauerkraut','150 g rosemary-lemon chicken','Broccoli sprouts, tahini-lemon dressing'],
-   p:['Hack & hold','Rosemary cuts HCAs'],
-   b:'Today\'s strongest anti-cancer meal. Chopping cabbage and kale and letting them rest maximises their isothiocyanates. Broccoli sprouts multiply your sulforaphane. Red cabbage adds anthocyanins. Sauerkraut provides live cultures. A rosemary marinade cuts the cancer-causing compounds formed when chicken is cooked by up to 90%. Tahini adds calcium and healthy fats.'},
-  {t:'15:30',k:'Snack',n:'Blueberries, walnuts, matcha',
-   i:['1 cup blueberries, 30 g walnuts, 2 Brazil nuts','Matcha with lemon'],
-   p:['Tea + lemon'],
-   b:'Walnuts are the richest nut for plant omega-3 and improve how well your arteries dilate. Blueberries are linked to better memory and lower diabetes risk. Matcha gives you concentrated EGCG, and lemon helps it survive digestion so you absorb several times more.'},
-  {t:'18:00',k:'Dinner',n:'Golden turmeric fish curry',
-   i:['170 g white fish, cauliflower, spinach, tomato','Turmeric + pepper, light coconut milk','Fenugreek-free spices, bok choy','¾ cup cooled basmati · 2 kiwifruit'],
-   p:['Turmeric + pepper + fat','Iron + lime'],
-   b:'Lean fish gives you light, easily digested protein plus iodine and selenium for your thyroid. Turmeric with pepper and coconut fat makes curcumin absorbable, a powerful anti-inflammatory. Cauliflower and bok choy are cruciferous vegetables, and bok choy adds well-absorbed calcium. Lime helps you absorb the spinach\'s iron. Cooled basmati keeps the glucose rise gentle.'}
+ {name:'Wednesday', theme:'Cellular Defence', meals:[
+  {t:'07:00',k:'Breakfast',n:'Fresh seared salmon & poached eggs',
+   i:['2 poached eggs, 90 g fresh seared salmon (not smoked)','½ avocado, lemon, dill on 2 slices rye','Kale sautéed in EVOO + garlic'],
+   p:['Zero smoke · low sodium','Kale + avocado fat'],
+   g:[['egg_whole',100],['salmon_fresh',90],['avocado',75],['rye_bread',80],['kale',80],['evoo',15],['lemon_juice',15]],
+   b:'Replacing smoked salmon with fresh pan-seared salmon cuts ~700 mg of sodium and avoids smoke compounds while delivering ~1.6 g EPA+DHA, vitamin D and ~41 g protein. Kale is low in oxalate, rich in well-absorbed calcium (~200 mg) and vitamin K, and pairs with EVOO and avocado fat to absorb carotenoids.'},
+  {t:'12:30',k:'Lunch',n:'Hack-and-hold rainbow slaw + chicken',
+   i:['Red cabbage + kale chopped & rested 40 min','Carrot, capsicum, 25 g sauerkraut, sunflower seeds','150 g rosemary-lemon chicken breast','Broccoli sprouts, tahini-lemon-EVOO dressing'],
+   p:['Cruciferous diversity','Rosemary marinade'],
+   g:[['red_cabbage',80],['kale',60],['carrot',60],['capsicum',60],['sauerkraut',25],['sunflower_s',20],['chicken_br',150],['broc_sprouts',30],['tahini',15],['evoo',10],['lemon_juice',20]],
+   b:'Combines three raw cruciferous plants (red cabbage, kale, broccoli sprouts) to supply glucosinolates and active myrosinase, supporting cellular defence pathways. Sunflower seeds are an elite whole-food source of vitamin E and folate. Rosemary-lemon marinades can reduce heterocyclic amines during grilling. Kept to 25 g sauerkraut to cap sodium.'},
+  {t:'15:30',k:'Snack',n:'Blueberries, yoghurt, walnuts & matcha',
+   i:['150 g lactose-free Greek yoghurt + 100 g blueberries','25 g walnuts, 1 tbsp ground flaxseed','Matcha or green tea with lemon'],
+   p:['Calcium boost','Walnut ALA + polyphenols'],
+   g:[['lf_yoghurt',150],['berries',100],['walnuts',25],['flax',10]],
+   b:'Adding lactose-free Greek yoghurt closes Wednesday\'s calcium gap (+180 mg) and pairs well with blueberry anthocyanins and walnut polyphenols. Walnuts supply plant ALA omega-3 and support vascular function. Lab studies suggest lemon helps green tea catechins survive digestion, though the tea itself does most of the work.'},
+  {t:'18:00',k:'Dinner',n:'Golden turmeric barramundi curry',
+   i:['150 g barramundi, cauliflower, bok choy, tomato','Turmeric + pepper, 30 ml light coconut milk + EVOO','Fenugreek-free spices','¾ cup frozen-reheated brown rice · 2 kiwifruit'],
+   p:['Low sat fat curry','Bok choy calcium'],
+   g:[['barramundi',150],['cauliflower',120],['bok_choy',100],['tomato',120],['coconut_lt',30],['evoo',15],['brown_rice_ck',140],['kiwifruit',150]],
+   b:'Trims coconut milk to 30 ml and shifts the fat base to EVOO so saturated fat stays low for optimal LDL/ApoB. Barramundi gives light, low-sodium lean protein and iodine. Cauliflower and bok choy add cruciferous compounds and low-oxalate calcium. Custom fenugreek-free spices avoid hidden legumes.'}
  ]},
  {name:'Thursday', theme:'Glucose Mastery', meals:[
   {t:'07:00',k:'Breakfast',n:'Chia-berry protein pudding',
-   i:['3 tbsp chia in calcium oat milk','200 g lactose-free Greek yoghurt, hemp seeds','Raspberries, pomegranate, cacao nibs','2 boiled eggs'],
-   p:['Viscous fibre'],
-   b:'Chia swells into a gel that slows digestion, which flattens the morning blood sugar curve. Raspberries are among the highest-fibre fruits. About 45 g of protein plus about 500 mg of calcium from the oat milk and yoghurt. Hemp seeds add magnesium, zinc and plant omega-3. Pomegranate and cacao bring polyphenols for your arteries.'},
-  {t:'12:30',k:'Lunch',n:'Mackerel niçoise (no beans)',
-   i:['Lettuce, tomato, asparagus, olives, Dijon vinaigrette','120 g mackerel + 1 soft-boiled egg','200 g chilled baby potatoes (skin on)'],
-   p:['Resistant starch','Vinegar first'],
-   b:'Mackerel is one of the richest sources of omega-3 and vitamin D, which lower triglycerides and protect against heart attack. Potatoes cooked then chilled form resistant starch, which feeds butyrate-producing gut bacteria and gives a smaller glucose spike. With their skins on, potatoes are a potassium powerhouse for blood pressure. Asparagus adds folate and prebiotic fibre.'},
+   i:['25 g chia soaked in 200 ml shaken calcium oat milk','200 g lactose-free Greek yoghurt, 20 g hemp seeds','Raspberries, pomegranate arils'],
+   p:['Viscous chia fibre','~670 mg calcium'],
+   g:[['chia',25],['ca_oat_milk',200],['lf_yoghurt',200],['hemp',20],['berries',100],['pomegranate',40]],
+   b:'Egg-free breakfast that still delivers ~33 g protein and ~670 mg calcium (always shake fortified oat milk well so settled calcium mixes in). Chia forms a viscous gel that slows glucose uptake, while hemp seeds add magnesium, zinc and omega-3 ALA. Pomegranate ellagitannins and raspberry fibre feed gut bacteria.'},
+  {t:'12:30',k:'Lunch',n:'Fresh salmon niçoise (no mackerel, no beans)',
+   i:['Lettuce, tomato, asparagus, 3 rinsed olives, lemon-EVOO','120 g fresh pan-seared salmon + 1 soft-boiled egg','200 g cooked-then-chilled baby potatoes (skin on)'],
+   p:['No mackerel · low Na','Resistant starch'],
+   g:[['salmon_fresh',120],['egg_whole',50],['potato_ck',200],['asparagus',100],['lettuce',70],['tomato',100],['olives_rinse',15],['evoo',15],['lemon_juice',15]],
+   b:'Replaces mackerel with fresh seared salmon for ~2.2 g EPA+DHA and very low sodium. Cooking and chilling potatoes creates resistant starch that feeds butyrate-producing gut microbes and moderates the glucose curve. Skin-on potatoes supply ~760 mg potassium for blood pressure, and asparagus adds folate and prebiotic fibre.'},
   {t:'15:30',k:'Snack',n:'Veg sticks & baba ghanoush',
-   i:['Carrot, capsicum, cucumber','3 tbsp baba ghanoush, 2 Brazil nuts','20 g almonds'],
-   p:['Carrot + tahini fat'],
-   b:'Crunchy, low-sugar vegetables give you fibre, vitamin C and beta-carotene, and the tahini fat in the dip helps you absorb the carotene. Baba ghanoush replaces legume-based hummus. Almonds add vitamin E and magnesium. Brazil nuts provide your selenium.'},
-  {t:'18:00',k:'Dinner',n:'Lemon-rosemary roast chicken',
-   i:['170 g chicken thigh, lemon, rosemary, garlic','Turmeric-pepper roast cauliflower','Rocket, beetroot, orange & walnut salad','¾ cup pearl barley · 2 kiwifruit'],
-   p:['Turmeric + pepper','Beetroot + orange'],
-   b:'Barley is the highest-beta-glucan grain, which lowers LDL cholesterol and the next morning\'s blood sugar (the "second-meal effect"). Chicken thigh gives more zinc and iron than breast. Beetroot and rocket add nitrate, and the orange\'s vitamin C pushes it towards blood-vessel-relaxing nitric oxide. Cauliflower plus turmeric adds an anti-cancer, anti-inflammatory side.'}
+   i:['Carrot, red capsicum, cucumber sticks','60 g low-salt baba ghanoush (eggplant + tahini)','20 g almonds'],
+   p:['Carrot + tahini fat','Legume-free dip'],
+   g:[['carrot',80],['capsicum',60],['cucumber',80],['eggplant_dip',60],['almonds',20]],
+   b:'Crunchy low-glycaemic vegetables provide fibre, vitamin C and beta-carotene, with tahini fats improving carotenoid uptake. Eggplant-tahini baba ghanoush replaces chickpea hummus. Almonds bring vitamin E, magnesium and ~55 mg calcium.'},
+  {t:'18:00',k:'Dinner',n:'Lemon-rosemary roast chicken & barley',
+   i:['160 g skinless chicken thigh, lemon, rosemary, garlic','Turmeric-pepper roast cauliflower in EVOO','Rocket, beetroot, orange & walnut salad','¾ cup cooked pearl barley · 2 kiwifruit'],
+   p:['Barley beta-glucan','Nitrate + vitamin C'],
+   g:[['chicken_th',160],['cauliflower',120],['rocket',60],['beetroot',80],['orange',80],['walnuts',20],['barley_ck',150],['evoo',15],['kiwifruit',150]],
+   b:'Pearl barley is rich in soluble beta-glucan, which supports LDL reduction and improved next-morning glucose tolerance. Skinless chicken thigh supplies more zinc than breast while staying lean. Rocket and beetroot contribute nitrate alongside orange vitamin C and polyphenol-rich walnuts.'}
  ]},
  {name:'Friday', theme:'Ocean Minerals', meals:[
   {t:'07:00',k:'Breakfast',n:'Spiced shakshuka',
-   i:['3 eggs in tomato, capsicum, onion, garlic','Cumin, paprika, turmeric + pepper, EVOO','Spinach, parsley, 2 slices sourdough'],
-   p:['Cooked tomato + EVOO','Iron + capsicum'],
-   b:'Slow-simmered tomato in olive oil is one of the best lycopene sources, which protects the prostate and heart. Red capsicum has more vitamin C than an orange, which boosts iron absorption from the spinach. Turmeric, cumin and paprika are anti-inflammatory polyphenols. Eggs give you high-quality protein and choline.'},
-  {t:'12:30',k:'Lunch',n:'Prawn poke bowl',
-   i:['Cucumber-wakame salad in rice vinegar first','180 g prawns, ½ avocado, red cabbage, carrot','Kimchi, pickled ginger, sesame, nori strips','1 cup cooled brown rice'],
-   p:['Iodine + selenium','Resistant starch'],
-   b:'Your iodine and selenium meal. Seaweed and prawns support thyroid hormone production and metabolism. Kimchi provides live lactobacilli for gut health. Avocado gives you potassium and healthy fats, and helps you absorb the carrot\'s beta-carotene. Vinegar first and cooled rice keep your glucose response low.'},
-  {t:'15:30',k:'Snack',n:'Kefir berry bowl',
-   i:['250 ml lactose-free kefir, strawberries','Ground flax, 20 g almonds, 2 Brazil nuts'],
-   p:['Probiotic + fibre'],
-   b:'Kefir is the most microbe-rich fermented food, with about 300 mg of calcium. Strawberries add vitamin C and polyphenols. Flax adds lignans and fibre for your gut and heart.'},
-  {t:'18:00',k:'Dinner',n:'Oysters, barramundi & salsa verde',
-   i:['6 oysters with lemon to start','170 g barramundi pan-cooked in EVOO','Broccolini + toasted mustard seeds, salsa verde','Roast sweet potato wedges · 2 kiwifruit'],
-   p:['Broccolini + mustard','Oysters: zinc'],
-   b:'Six oysters give you about 30–40 mg of zinc, covering your week\'s top-up, plus B12, copper and iodine. Zinc supports testosterone, immunity and insulin storage. Barramundi is lean protein with omega-3. Mustard seeds unlock the broccolini\'s sulforaphane. Parsley salsa verde gives you vitamin K and C. Sweet potato with its skin adds potassium and beta-carotene.'}
+   i:['2 whole eggs + 2 whites in tomato, capsicum, onion','Cumin, paprika, turmeric + pepper, EVOO','50 g baby spinach, parsley, 2 slices sourdough'],
+   p:['Cooked tomato + EVOO','Calcium milk binds oxalate'],
+   g:[['egg_whole',100],['egg_white',66],['tomato',250],['capsicum',90],['onion_leek',50],['spinach',50],['evoo',15],['parsley',15],['sourdough_wg',80]],
+   b:'Simmered tomato in EVOO gives highly bioavailable lycopene for vascular and prostate health. Keeping spinach to 50 g (one of only two serves all week) and pairing your morning with 250 ml calcium-rich milk limits oxalate absorption. Two whole eggs plus two whites deliver ~34 g protein with controlled dietary cholesterol.'},
+  {t:'12:30',k:'Lunch',n:'Low-sodium prawn poke bowl',
+   i:['Cucumber + rice-vinegar salad first','150 g cooked prawns, ½ avocado, red cabbage, carrot','25 g kimchi, 1 nori sheet (2.5 g), tahini drizzle','¾ cup frozen-reheated brown rice (no tamari)'],
+   p:['Measured nori iodine','No tamari · low Na'],
+   g:[['prawns',150],['avocado',75],['red_cabbage',70],['carrot',60],['cucumber',80],['kimchi',25],['nori_sheet',2.5],['tahini',10],['brown_rice_ck',150],['evoo',10]],
+   b:'Dropping tamari and wakame keeps sodium and iodine strictly controlled (1 single nori sheet supplies ~40 µg iodine, never kelp/kombu). Prawns give lean protein, zinc and selenium; kimchi provides live cultures; avocado adds potassium and helps absorb beta-carotene from the carrot.'},
+  {t:'15:30',k:'Snack',n:'Kefir strawberry bowl',
+   i:['250 ml lactose-free kefir, strawberries','1 tbsp ground flaxseed, 20 g almonds'],
+   p:['~380 mg calcium','Live cultures'],
+   g:[['lf_kefir',250],['strawberries',130],['flax',10],['almonds',20]],
+   b:'Kefir contributes ~310 mg calcium and diverse live microbes, easily keeping Friday over 1,400 mg total calcium. Strawberries add vitamin C and polyphenols, while ground flax and almonds supply soluble fibre, vitamin E and magnesium.'},
+  {t:'18:00',k:'Dinner',n:'Garlic-tomato mussels & broccolini',
+   i:['130 g cooked mussel meat steamed in garlic, tomato, EVOO','Broccolini steamed 3 min + toasted mustard seeds','Parsley-lemon salsa verde','160 g roast sweet potato wedges · 2 kiwifruit'],
+   p:['Mussels: B12, Zn, EPA+DHA','Safer & cheaper than oysters'],
+   g:[['mussels',130],['tomato',140],['broccoli',120],['parsley',20],['sweet_pot',160],['evoo',15],['lemon_juice',20],['kiwifruit',150]],
+   b:'Cooked mussels replace raw oysters: safer, far cheaper in Australia, and still packed with B12 (~31 µg), EPA+DHA (~1 g), zinc (~3.5 mg — staying well below the 40 mg UL) and selenium (~85 µg — keeping Friday under EFSA\'s 255 µg UL). Mustard seeds support sulforaphane formation in steamed broccolini, while skin-on sweet potato provides potassium and beta-carotene.'}
  ]},
  {name:'Saturday', theme:'Mediterranean Feast', meals:[
   {t:'07:30',k:'Breakfast',n:'Longevity big breakfast',
-   i:['3 eggs, sun-exposed garlic mushrooms','Spinach + lemon, grilled tomato + EVOO','½ avocado, sauerkraut, 2 slices rye'],
-   p:['Sunlit mushrooms (vit D)','Tomato + EVOO'],
-   b:'Mushrooms left in the sun for 30 minutes make their own vitamin D, and they\'re the top food source of ergothioneine, an antioxidant linked to healthy ageing. Sauerkraut adds live cultures. Lemon helps you absorb the spinach\'s iron, and olive oil helps you absorb the tomato\'s lycopene. A big, protein-rich start for an active weekend.'},
-  {t:'12:30',k:'Lunch',n:'Kale, barley & chicken minestrone',
-   i:['Leek, carrot, celery, garlic in EVOO','Tomato, zucchini, kale, pearl barley','150 g chicken, parmesan rind (no beans)','EVOO swirl + pesto, 1 slice sourdough'],
-   p:['Kale + EVOO'],
-   b:'A Mediterranean bowl with a large variety of plants, one of the strongest predictors of a healthy gut. Barley lowers cholesterol. Leek and garlic are prebiotics and alliums, linked to lower stomach and bowel cancer risk. Kale cooked in olive oil releases vitamins A and K. Made with low-salt stock, it\'s high in potassium and low in sodium, which is good for blood pressure.'},
+   i:['2 whole eggs + 2 whites, 100 g UV-exposed mushrooms','50 g wilted spinach, grilled tomato + EVOO','½ avocado, 25 g sauerkraut, 2 slices rye'],
+   p:['UV mushrooms: vit D2','Tomato + EVOO'],
+   g:[['egg_whole',100],['egg_white',66],['mushrooms_uv',100],['spinach',50],['tomato',100],['avocado',75],['sauerkraut',25],['rye_bread',80],['evoo',15],['lemon_juice',15]],
+   b:'Mushrooms exposed to midday sun (gills up for 30 min) increase vitamin D2 (though amounts vary) and are the richest food source of ergothioneine. Using 2 whole eggs + 2 whites gives ~36 g protein while moderating yolks. Kept to 25 g sauerkraut so Saturday stays well under 1,600 mg sodium.'},
+  {t:'12:30',k:'Lunch',n:'Tuscan kale, barley & chicken minestrone',
+   i:['Leek, carrot, celery, garlic sautéed in EVOO','Tomato, zucchini, kale, ¾ cup pearl barley','140 g chicken breast, salt-reduced stock, 10 g parmesan','EVOO swirl + 1 slice wholegrain sourdough (no beans)'],
+   p:['Plant diversity','Salt-reduced stock'],
+   g:[['chicken_br',140],['kale',80],['onion_leek',60],['carrot',60],['tomato',150],['zucchini',100],['barley_ck',150],['evoo',15],['parmesan',10],['sourdough_wg',40]],
+   b:'Packs 8+ plant species into one Mediterranean bowl — plant diversity is strongly linked to a healthier gut microbiome. Barley provides cholesterol-lowering beta-glucan; kale supplies low-oxalate calcium and vitamin K; parmesan (naturally lactose-free) adds flavour and ~120 mg calcium with modest sodium.'},
   {t:'15:30',k:'Snack',n:'Strawberries, yoghurt & dark choc',
-   i:['1 cup strawberries + 150 g lactose-free yoghurt','20 g 85% chocolate, 2 Brazil nuts','Hibiscus tea'],
-   p:['Flavanols + vit C'],
-   b:'Cocoa flavanols and hibiscus both lower blood pressure in trials. Strawberries add vitamin C and improve insulin response. Yoghurt adds calcium and live cultures. It feels like dessert but works for your arteries.'},
-  {t:'18:00',k:'Dinner',n:'Ocean trout & beetroot',
-   i:['170 g crispy-skin ocean trout','Roast beetroot, carrot, red onion in EVOO','Quinoa tabbouleh: parsley, mint, lemon','2 kiwifruit'],
-   p:['Iron + lemon','Carrot + EVOO'],
-   b:'Ocean trout has about 2 g of omega-3, the fats that cut heart attack risk and support brain health. Roast beetroot gives nitrate for your arteries. Quinoa is a complete plant protein with magnesium and iron, and lemon and parsley make that iron absorbable. Red onion adds quercetin, an anti-inflammatory flavonoid.'}
+   i:['150 g lactose-free Greek yoghurt + strawberries','20 g 85% dark chocolate, 1 tbsp ground flaxseed','Hibiscus tea'],
+   p:['Calcium + polyphenols'],
+   g:[['lf_yoghurt',150],['strawberries',130],['dark_choc',20],['flax',10]],
+   b:'Pairing yoghurt calcium with dark chocolate helps bind cocoa oxalates in the gut. Strawberries supply vitamin C and polyphenols, ground flax adds lignans and fibre, and hibiscus tea adds gentle cardiovascular support.'},
+  {t:'18:00',k:'Dinner',n:'Ocean trout, roast beetroot & tabbouleh',
+   i:['160 g crispy-skin ocean trout','Roast beetroot, carrot, red onion in EVOO','Quinoa tabbouleh: parsley, tomato, cucumber, lemon','2 kiwifruit'],
+   p:['~2.4 g EPA+DHA','Beetroot nitrate'],
+   g:[['ocean_trout',160],['beetroot',90],['carrot',70],['onion_leek',40],['quinoa_ck',120],['parsley',25],['tomato',80],['cucumber',60],['evoo',15],['lemon_juice',20],['kiwifruit',150]],
+   b:'Ocean trout delivers ~2.4 g EPA+DHA and ~17 µg vitamin D with very low sodium (~90 mg). Roast beetroot contributes dietary nitrate, carrot in EVOO provides beta-carotene, and parsley-heavy quinoa tabbouleh adds vitamin K, folate, vitamin C and quercetin from red onion.'}
  ]},
  {name:'Sunday', theme:'Big Lunch & Prep', meals:[
-  {t:'07:30',k:'Breakfast',n:'Muesli protein bowl',
-   i:['250 g lactose-free Greek yoghurt','50 g homemade muesli (no sugar)','Blueberries, ground flax, pumpkin seeds','2 boiled eggs'],
-   p:['Probiotic + prebiotic'],
-   b:'About 45 g of protein and about 300 mg of calcium to start the day. Oats, nuts and seeds give you beta-glucan, magnesium, zinc and vitamin E. Blueberries and flax add polyphenols and lignans. Homemade muesli without sugar keeps the glucose curve low.'},
-  {t:'12:30',k:'Lunch',n:'Sunday roast lamb',
-   i:['Leaf salad + vinaigrette first','150 g lean lamb, garlic, rosemary, lemon','Roast pumpkin + Brussels sprouts + mustard','Steamed greens, salsa verde'],
-   p:['Brussels + mustard','Iron + parsley'],
-   b:'Your biggest meal at midday, when insulin sensitivity is higher than in the evening. Lean lamb gives you plenty of zinc, iron and B12. Brussels sprouts with mustard maximise sulforaphane. Pumpkin gives you beta-carotene, absorbed with the olive oil. A rosemary-garlic marinade reduces the harmful compounds roasting creates. Vinegar and salad first blunt the glucose rise.'},
+  {t:'07:30',k:'Breakfast',n:'Homemade muesli protein bowl',
+   i:['250 g lactose-free Greek yoghurt','55 g homemade toasted muesli (oats, nuts, seeds — no sugar)','Blueberries, 1 tbsp ground flax, 1 tbsp pumpkin seeds'],
+   p:['Zero eggs · ~36 g prot','~360 mg calcium'],
+   g:[['lf_yoghurt',250],['muesli_home',55],['berries',100],['flax',10],['pumpkin_seeds',15]],
+   b:'High-protein, egg-free breakfast (~36 g protein, ~360 mg calcium) using unsweetened homemade muesli so you get oat beta-glucan, vitamin E, magnesium and zinc without added sugar or seed oils. Ground flax and blueberries round out polyphenols and soluble fibre.'},
+  {t:'12:30',k:'Lunch',n:'Sunday roast lamb & Brussels sprouts',
+   i:['Leafy salad + lemon-EVOO first','110 g lean roast lamb leg (garlic, rosemary, lemon)','Roast pumpkin + Brussels sprouts + mustard powder','Steamed kale, parsley-mint salsa verde'],
+   p:['Modest red meat (110 g)','Brussels + mustard'],
+   g:[['lamb_lean',110],['pumpkin',150],['brussels',120],['kale',60],['lettuce',60],['parsley',20],['evoo',15],['lemon_juice',15]],
+   b:'Your biggest meal lands at midday, when circadian insulin sensitivity is higher than at night. Keeping lean lamb to 110 g cooked delivers ~4.8 mg bioavailable zinc and B12 while keeping total weekly red meat at ~195 g (well under WCRF\'s 350–500 g limit). Brussels sprouts + mustard and rosemary marinade add cruciferous compounds and reduce cooking HCAs.'},
   {t:'15:30',k:'Snack',n:'Orange, kefir & nuts',
-   i:['1 orange, 30 g walnuts + almonds, 2 Brazil nuts','200 ml lactose-free kefir','Green tea with lemon'],
-   p:['Tea + lemon'],
-   b:'Nuts are linked to about 20% lower heart disease and overall mortality in large studies. Kefir adds calcium and live cultures. The orange gives you vitamin C and flavonoids that support blood vessels.'},
-  {t:'18:00',k:'Dinner',n:'Spanish tortilla & salad (light)',
-   i:['3-egg tortilla, cooled potato, onion, EVOO','Rocket, fennel, red cabbage, sprouts','2 kiwifruit','🍲 Prep: grains, potatoes, beetroot, oats'],
-   p:['Resistant starch','Greens + EVOO'],
-   b:'A light, early dinner, which helps your blood pressure dip overnight and helps you sleep. Cooled potato gives resistant starch for gut bacteria. Rocket, red cabbage and broccoli sprouts finish the week with nitrate and sulforaphane. Kiwifruit help you sleep and give vitamin C. Batch-cooking tonight makes the whole week easy to stick to.'}
+   i:['200 ml lactose-free kefir, 1 orange','25 g walnuts + 15 g almonds','Green tea with lemon'],
+   p:['Nuts + calcium','Polyphenols'],
+   g:[['lf_kefir',200],['orange',140],['walnuts',25],['almonds',15]],
+   b:'Regular nut intake is consistently associated with ~20% lower cardiovascular disease and all-cause mortality in large cohort studies. Kefir adds live cultures and ~250 mg calcium (binding nut oxalates), while whole orange and green tea provide flavonoids and catechins.'},
+  {t:'18:00',k:'Dinner',n:'Spanish tortilla & cruciferous salad',
+   i:['2 whole eggs + 2 whites, 150 g cooled potato, onion, EVOO','Rocket, red cabbage, broccoli sprouts, lemon-EVOO','2 kiwifruit','❄️ Prep: freeze cooked rice portions; chill potatoes/barley'],
+   p:['Resistant starch','Light early dinner'],
+   g:[['egg_whole',100],['egg_white',66],['potato_ck',150],['onion_leek',50],['rocket',60],['red_cabbage',60],['broc_sprouts',30],['evoo',15],['lemon_juice',15],['kiwifruit',150]],
+   b:'Light, early dinner (~18:00) finished 3+ hours before sleep to support overnight blood-pressure dipping and sleep quality. Cooled potato adds resistant starch; rocket, red cabbage and broccoli sprouts finish the week with nitrate and sulforaphane. Sunday prep note: cool rice fast and freeze single portions to avoid Bacillus cereus.'}
  ]}
 ];
 
+const KEYS = Object.keys(DB.egg_whole);
+function calc(items){
+  const t = {}; KEYS.forEach(k=>t[k]=0);
+  items.forEach(([id,g])=>{ const r=DB[id]; if(!r) return; KEYS.forEach(k=>t[k]+=r[k]*g/100); });
+  return t;
+}
+
+// Compute meal stats, day stats (including daily 250 ml LF milk), and weekly averages
+const allPlants = new Set();
+const dayTotals = days.map(d=>{
+  const dayItems = [...DAILY_MILK];
+  d.meals.forEach(m=>{
+    m.stats = calc(m.g);
+    m.g.forEach(([id,g])=>{ dayItems.push([id,g]); if(PLANT_MAP[id]) allPlants.add(PLANT_MAP[id]); });
+  });
+  d.totals = calc(dayItems);
+  return d.totals;
+});
+const weekAvg = {};
+KEYS.forEach(k=> weekAvg[k] = dayTotals.reduce((s,t)=>s+t[k],0)/7);
+
+// Render 7-column grid
 const grid = document.getElementById('grid');
 const today = (new Date().getDay()+6)%7;
 grid.innerHTML = days.map((d,idx)=>`
   <div class="col${idx===today?' today':''}">
-    <div class="head"><h2>${d.name}</h2><p>${d.theme}</p></div>
+    <div class="head">
+      <div><h2>${d.name}</h2><p>${d.theme}</p></div>
+      <span class="dkcal">${Math.round(d.totals.kcal)} kcal</span>
+    </div>
     <div class="meals">${d.meals.map(m=>`
       <div class="meal${m.k==='Snack'?' snack':m.k==='Dinner'?' dinner':''}" tabindex="0">
         <div class="when"><b>${m.t}</b><span>${m.k}</span></div>
         <h3>${m.n}</h3>
         <ul>${m.i.map(x=>`<li>${x}</li>`).join('')}</ul>
         ${m.p.length?`<div class="pairs">${m.p.map(x=>`<span>🔗 ${x}</span>`).join('')}</div>`:''}
-        <div class="benefit"><h4>✨ ${m.n}: what you get</h4><p>${m.b}</p></div>
+        <div class="benefit">
+          <h4>✨ ${m.n}: what you get</h4>
+          <p>${m.b}</p>
+          <div class="mstats">
+            <span>~${Math.round(m.stats.kcal)} kcal</span>
+            <span>· ${Math.round(m.stats.prot)} g prot</span>
+            <span>· ${m.stats.fib.toFixed(0)} g fibre</span>
+            <span>· ${Math.round(m.stats.na)} mg Na</span>
+          </div>
+        </div>
       </div>`).join('')}
     </div>
   </div>`).join('');
+
+// Dashboard logic (Australian NRVs for 41yo Male)
+const NRV = [
+  {k:'prot', label:'Protein', u:'g', target:130, rdi:64, ul:null, note:'AU RDI 64 g; ~130–160 g optimal for active 41M'},
+  {k:'fib',  label:'Dietary Fibre', u:'g', target:38, rdi:38, ul:null, note:'AU AI 38 g/day (build up gradually; psyllium optional)'},
+  {k:'epa',  label:'Omega-3 (EPA + DHA)', u:'mg', target:610, rdi:160, ul:3000, note:'AU AI 160 mg; SDT 610 mg for heart health'},
+  {k:'na',   label:'Sodium', u:'mg', target:2000, rdi:460, ul:2000, maxOnly:true, note:'AU SDT <2,000 mg/day for blood pressure'},
+  {k:'k',    label:'Potassium', u:'mg', target:3800, rdi:3800, ul:null, note:'AU AI 3,800 mg/day (5:1 K:Na ratio)'},
+  {k:'ca',   label:'Calcium', u:'mg', target:1000, rdi:1000, ul:2500, note:'AU RDI 1,000 mg · UL 2,500 mg (paired w/ meals binds oxalate)'},
+  {k:'mg',   label:'Magnesium', u:'mg', target:420, rdi:420, ul:null, note:'AU RDI 420 mg (food covers it; supplement optional)'},
+  {k:'fe',   label:'Iron', u:'mg', target:8, rdi:8, ul:45, warnHigh:true, note:'AU RDI 8 mg · UL 45 mg (41M: check ferritin, avoid excess)'},
+  {k:'zn',   label:'Zinc', u:'mg', target:14, rdi:14, ul:40, note:'AU RDI 14 mg · UL 40 mg (don\'t stack zinc pills)'},
+  {k:'se',   label:'Selenium', u:'µg', target:70, rdi:70, ul:255, note:'AU RDI 70 µg · EFSA UL 255 µg (AU UL 400 µg) — no daily Brazil nuts'},
+  {k:'i',    label:'Iodine', u:'µg', target:150, rdi:150, ul:1100, note:'AU RDI 150 µg · UL 1,100 µg (no iodised salt needed; no kelp)'},
+  {k:'chol', label:'Choline', u:'mg', target:550, rdi:550, ul:3500, note:'AU AI 550 mg · UL 3,500 mg'},
+  {k:'vitA', label:'Vitamin A', u:'µg', target:900, rdi:900, ul:3000, note:'AU RDI 900 µg RAE (mostly plant carotenoids — non-toxic)'},
+  {k:'b1',   label:'Vitamin B1 (Thiamine)', u:'mg', target:1.2, rdi:1.2, ul:null, note:'AU RDI 1.2 mg (boosted by lean pork, oats, seeds)'},
+  {k:'b12',  label:'Vitamin B12', u:'µg', target:2.4, rdi:2.4, ul:null, note:'AU RDI 2.4 µg (seafood, eggs, lactose-free dairy)'},
+  {k:'vitC', label:'Vitamin C', u:'mg', target:45, rdi:45, ul:1000, note:'AU RDI 45 mg · SDT 220 mg'},
+  {k:'vitD', label:'Vitamin D (food only)', u:'µg', target:15, rdi:5, ul:80, foodWarn:true, note:'AU AI 5 µg (15 µg/600 IU US RDI) — test 25(OH)D & dose D3'},
+  {k:'vitE', label:'Vitamin E', u:'mg', target:10, rdi:10, ul:300, note:'AU AI 10 mg (EVOO, almonds, sunflower seeds)'},
+  {k:'vitK', label:'Vitamin K', u:'µg', target:70, rdi:70, ul:null, note:'AU AI 70 µg (keep consistent if taking warfarin)'},
+  {k:'fol',  label:'Folate', u:'µg', target:400, rdi:400, ul:null, note:'AU RDI 400 µg DFE'}
+];
+
+let activeDay = -1; // -1 = 7-day average
+function renderDash(){
+  const t = activeDay === -1 ? weekAvg : dayTotals[activeDay];
+  const satPct = (t.sat * 9 / t.kcal) * 100;
+  const label = activeDay === -1 ? '7-Day Average' : days[activeDay].name;
+  document.getElementById('dashBody').innerHTML = `
+    <div class="dtabs">
+      <button class="dtab${activeDay===-1?' active':''}" data-d="-1">7-Day Avg</button>
+      ${days.map((d,i)=>`<button class="dtab${activeDay===i?' active':''}" data-d="${i}">${d.name.slice(0,3)}</button>`).join('')}
+    </div>
+    <div class="kpis">
+      <div class="kpi"><b>${Math.round(t.kcal)}</b><span>kcal / day (${label})</span><small>~${Math.round(t.kcal*4.184)} kJ</small></div>
+      <div class="kpi"><b>${Math.round(t.prot)} g</b><span>Protein</span><small>${Math.round(t.prot*4/t.kcal*100)}% of energy</small></div>
+      <div class="kpi"><b>${t.fib.toFixed(1)} g</b><span>Dietary fibre</span><small>AU target ≥38 g</small></div>
+      <div class="kpi"><b>${Math.round(t.na)} mg</b><span>Sodium</span><small>${t.na<2000?'✅ Below 2,000 mg SDT':'⚠️ Over 2,000 mg'}</small></div>
+      <div class="kpi"><b>${satPct.toFixed(1)}%</b><span>Saturated fat</span><small>${satPct<10?'✅ Below 10% limit':'⚠️ Above 10%'}</small></div>
+      <div class="kpi"><b>${Math.round(t.epa)} mg</b><span>EPA + DHA</span><small>AU SDT 610 mg</small></div>
+      <div class="kpi"><b>${allPlants.size}+</b><span>Unique plants / wk</span><small>11 whole eggs · 195 g red meat</small></div>
+    </div>
+    <table class="ntable">
+      <thead><tr><th>Nutrient</th><th>${label}</th><th>Target / UL</th><th>Coverage</th><th>Status</th><th>Clinical note</th></tr></thead>
+      <tbody>${NRV.map(n=>{
+        const v = t[n.k];
+        const fmt = n.k==='b1' ? v.toFixed(2) : (v<30 && n.k!=='na' && n.k!=='k' ? v.toFixed(1) : Math.round(v));
+        let pct = Math.min(100, (v/n.target)*100);
+        let st='st-ok', txt='Optimal', col='var(--accent)';
+        if(n.maxOnly){
+          pct = Math.min(100,(v/n.ul)*100);
+          if(v > n.ul){ st='st-bad'; txt='Above UL'; col='var(--danger)'; }
+          else if(v > n.ul*0.85){ st='st-warn'; txt='Watch Na'; col='var(--accent2)'; }
+          else { txt='Low Na ✓'; }
+        } else {
+          if(n.ul && v > n.ul){ st='st-bad'; txt='Above UL!'; col='var(--danger)'; }
+          else if(n.ul && v > n.ul*0.88){ st='st-warn'; txt='Near UL'; col='var(--accent2)'; }
+          else if(n.foodWarn && v < 15){ st='st-warn'; txt='Test 25(OH)D'; col='var(--accent2)'; }
+          else if(v < n.rdi*0.9){ st='st-warn'; txt='Below RDI'; col='var(--accent2)'; }
+          else if(n.warnHigh && v > 20){ st='st-ok'; txt='Check ferritin'; col='var(--accent)'; }
+        }
+        return `<tr>
+          <td><b>${n.label}</b></td>
+          <td style="font-variant-numeric:tabular-nums"><b>${fmt} ${n.u}</b></td>
+          <td style="color:var(--muted)">${n.maxOnly?`<${n.ul}`:n.target}${n.ul&&!n.maxOnly?` / UL ${n.ul}`:''} ${n.u}</td>
+          <td><div class="barwrap"><div class="bar" style="width:${pct}%;background:${col}"></div></div></td>
+          <td><span class="st ${st}">${txt}</span></td>
+          <td style="color:var(--muted);font-size:12px">${n.note}</td>
+        </tr>`;
+      }).join('')}</tbody>
+    </table>
+    <div class="notebox">
+      <b>Methodology &amp; blood-test checklist:</b> Figures are calculated from Australian Food Composition Database (AFCD) / USDA reference values for the listed gram weights plus <b>250 ml lactose-free milk daily</b> (with morning filtered coffee). Actual intake varies by brand and cooking. Recommended baseline GP bloods: <b>25-OH Vitamin D, ApoB, Lp(a) (once), fasting lipids, HbA1c, ferritin/iron studies, uric acid (purines/gout check), B12, eGFR &amp; potassium</b>.
+    </div>
+  `;
+  document.querySelectorAll('.dtab').forEach(b=> b.onclick=()=>{ activeDay=+b.dataset.d; renderDash(); });
+}
+
+// Shopping list & safety notes
+const SHOP = [
+  ['🐟 Seafood (low-sodium / fresh)',['Fresh salmon fillets ×2 (210 g total: Wed BF + Thu L)','Fresh ocean trout fillet (160 g, Sat D)','Barramundi fillet (150 g, Wed D)','No-added-salt canned salmon w/ bones (120 g, Mon L)','No-added-salt canned sardines (110 g, Tue L)','Cooked prawns (150 g, Fri L)','Fresh mussels (~500 g in shell → 130 g meat, Fri D)']],
+  ['🍗 Meat & Eggs',['Free-range eggs ×12 (11 whole yolks/wk + carton of liquid egg whites)','Chicken breast 440 g · skinless chicken thigh 160 g','Extra-lean pork mince 85 g (Tue D)','Lean lamb leg/backstrap 110 g cooked (Sun L)']],
+  ['🥛 Lactose-free Dairy & Alt',['Lactose-free milk 1.75 L (250 ml/day w/ coffee)','Lactose-free Greek yoghurt 1.1 kg','Lactose-free kefir 600 ml','Calcium-fortified unsweetened oat milk (≥120 mg Ca/100 ml, shake well)','Aged parmesan wedge (~20 g used — naturally lactose-free)']],
+  ['🥬 Low-Oxalate Greens & Veg',['Rocket (big bag), baby kale (big bag), bok choy ×2','Baby spinach (small bag — 100 g used all week)','Broccoli, broccolini, cauliflower, Brussels sprouts','Broccoli sprouts ×1 punnet, red cabbage ½','Beetroot ×3 (fresh or vacuum-packed, no added salt)','Cherry tomatoes, tomatoes, passata (no added salt)','Red capsicum ×3, carrots ×4, zucchini, cucumber, lettuce','Asparagus ×1 bunch, pumpkin, sweet potato, baby potatoes','Mushrooms 330 g (incl. shiitake; sun-expose 100 g Sat)','Red onions, leek, garlic, ginger, parsley, mint, rosemary, dill']],
+  ['🍓 Fruit',['Kiwifruit ×14 (gold or green)','Blueberries/mixed berries 450 g · strawberries 260 g','Oranges ×3 · lemons ×6 · pomegranate ×1 · avocados ×2']],
+  ['🌾 Grains, Nuts & Seeds',['Rolled oats, pearl barley, quinoa, brown rice, wholemeal pasta','Wholegrain sourdough & dense rye (check lower-Na loaf)','Walnuts 100 g, almonds 75 g, pumpkin seeds 70 g, sunflower seeds 20 g','Ground flaxseed (grind fresh), chia seeds, hemp seeds, tahini','85% dark chocolate (40 g/wk)']],
+  ['🌶️ Pantry, Ferments & Drinks',['Extra virgin olive oil (fresh harvest, <12 mo)','Turmeric, black pepper, mustard powder/seeds, Ceylon cinnamon, cumin, paprika','Apple cider & rice vinegar, salt-reduced chicken/veg stock','Live sauerkraut & kimchi (small jars — 25 g serves), 1 nori sheet','Low-salt baba ghanoush (eggplant dip), kalamata olives (rinse!)','Paper-filtered coffee, green tea/matcha, hibiscus tea']]
+];
+const SKEY = 'longevity-shop-v2';
+let sState = JSON.parse(localStorage.getItem(SKEY)||'{}');
+function renderShop(){
+  document.getElementById('shopBody').innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <span style="font-size:13px;color:var(--muted)">Tick items off as you shop (saved locally).</span>
+      <button class="fbtn" id="resetShop">Clear ticks</button>
+    </div>
+    <div class="sgrid">${SHOP.map(([cat,items],ci)=>`
+      <div class="scard"><h3>${cat}</h3>${items.map((it,ii)=>{
+        const id = ci+'-'+ii, done = !!sState[id];
+        return `<label class="sitem${done?' done':''}"><input type="checkbox" data-id="${id}" ${done?'checked':''}><span>${it}</span></label>`;
+      }).join('')}</div>`).join('')}
+    </div>
+    <h3 style="font-size:15px;color:var(--accent);margin:8px 0 10px">🛡️ Key Food Safety, Low-Sodium &amp; Clinical Notes</h3>
+    <div class="pgrid">
+      <div class="pcard"><h4>❄️ Rice food safety (Bacillus cereus)</h4>Cool cooked brown rice fast, refrigerate within 1 hour, and <b>freeze in single portions</b> (or eat within 24 h). Never keep cooked rice in the fridge for 3–5 days. Potatoes, barley and quinoa safely hold 2–3 days chilled.</div>
+      <div class="pcard"><h4>🧂 Keeping sodium genuinely low</h4>Every day sits between 775–1,685 mg Na. Rinse olives and canned fish, buy no-added-salt sardines/salmon and salt-reduced stock, and skip tamari/soy sauce. No added iodised salt needed (seafood, eggs, LF dairy &amp; Australian bread already cover iodine).</div>
+      <div class="pcard"><h4>💧 Oxalates &amp; kidney stone protection</h4>Spinach is limited to 2 small serves/week (swapped to low-oxalate rocket, kale &amp; bok choy). Drink <b>2.5–3 L water/day</b> and keep calcium paired with meals so oxalate binds in the gut rather than the kidneys.</div>
+      <div class="pcard"><h4>☕ Coffee, alcohol &amp; oral microbiome</h4>Drink 1–3 <b>paper-filtered</b> coffees before 12:00 (filtering removes cafestol/kahweol that raise LDL). Avoid alcohol (no safe level for cancer) and skip antibacterial mouthwash (it blocks nitrate → nitric oxide conversion).</div>
+      <div class="pcard"><h4>🥛 Fortified milk &amp; FODMAP note</h4>Always <b>shake calcium-fortified oat milk</b> well before pouring (calcium settles). If your legume sensitivity is IBS/FODMAP-driven, use garlic-infused EVOO instead of whole garlic and adjust onion, leek, rye or barley to tolerance.</div>
+      <div class="pcard"><h4>🏋️ Training &amp; supplement reality check</h4>Pair protein + creatine (3–5 g/day) with <b>progressive resistance training 2–3×/wk</b> and 10–15 min post-meal walks. Dose Vitamin D3 to a blood test. Food already supplies ~49 g fibre and ~730 mg Mg, so psyllium and magnesium are optional.</div>
+    </div>
+  `;
+  document.querySelectorAll('#shopBody input[type=checkbox]').forEach(cb=>{
+    cb.onchange=()=>{ sState[cb.dataset.id]=cb.checked; localStorage.setItem(SKEY,JSON.stringify(sState)); renderShop(); };
+  });
+  document.getElementById('resetShop').onclick=()=>{ sState={}; localStorage.removeItem(SKEY); renderShop(); };
+}
+
+function openModal(id){
+  if(id==='dashModal') renderDash();
+  if(id==='shopModal') renderShop();
+  document.getElementById(id).classList.add('open');
+}
+document.getElementById('openDash').onclick=()=>openModal('dashModal');
+document.getElementById('openShop').onclick=()=>openModal('shopModal');
+document.querySelectorAll('.xbtn').forEach(b=> b.onclick=()=>document.getElementById(b.dataset.close).classList.remove('open'));
+document.querySelectorAll('.backdrop').forEach(bd=> bd.onclick=e=>{ if(e.target===bd) bd.classList.remove('open'); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') document.querySelectorAll('.backdrop.open').forEach(b=>b.classList.remove('open')); });
 </script>
 </body>
 </html>
