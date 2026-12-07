@@ -1,57 +1,39 @@
-name: Deploy MkDocs to GitHub Pages
+name: Deploy static site to GitHub Pages
 
 on:
-  # Build and deploy on every push to main.
   push:
     branches: [main]
-  # ...and allow manual runs from the Actions tab.
   workflow_dispatch:
 
-# Allow this job to deploy to GitHub Pages.
 permissions:
   contents: read
   pages: write
   id-token: write
 
-# Only one Pages deploy at a time; don't cancel an in-progress one.
 concurrency:
   group: pages
   cancel-in-progress: false
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          # Full history so git-revision-date-localized gets real dates.
-          fetch-depth: 0
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-          cache: pip
-
-      - name: Install dependencies
-        run: pip install -r requirements.txt
-
-      - name: Build site
-        run: mkdocs build --strict
-
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: site
-
   deploy:
-    needs: build
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Stage static files
+        run: |
+          mkdir -p _dist
+          cp index.html _dist/index.html
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _dist
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

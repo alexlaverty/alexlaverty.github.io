@@ -1,2 +1,0 @@
-mkdocs-material>=9.5
-Pillow>=10  # new-hero.py WebP encoding (not needed for mkdocs build)

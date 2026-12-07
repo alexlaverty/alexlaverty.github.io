@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="An evidence-based 7-day longevity meal plan: heart healthy, blood-pressure lowering, diabetes and cancer protective. Lactose-free and low-legume.">
+<title>Longevity Protocol — 7-Day Meal Plan</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+<style>
+  :root{
+    --bg:#0d1412; --card:#17241f; --card2:#1d2d27; --line:#2a3d36;
+    --text:#e8f0ec; --muted:#9fb5ab; --accent:#5fd39b; --accent2:#f2c14e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:100vw;height:100vh;overflow:hidden}
+  body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.35;display:flex;flex-direction:column}
+  .grid{flex:1;display:grid;grid-template-columns:repeat(7,1fr);min-height:0}
+  .col{display:flex;flex-direction:column;border-right:1px solid var(--line);min-height:0;min-width:0}
+  .col:last-child{border-right:none}
+  .head{padding:9px 11px 8px;border-bottom:1px solid var(--line);background:var(--card2)}
+  .head h2{font-size:clamp(14px,1.2vw,20px);font-weight:800}
+  .head p{font-size:clamp(9.5px,.68vw,12px);color:var(--accent);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+  .col.today .head{background:var(--accent)}
+  .col.today .head h2,.col.today .head p{color:#0d1412}
+  .col.today{background:rgba(95,211,155,.04)}
+  .meals{flex:1;display:flex;flex-direction:column;gap:6px;padding:6px;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+  .meals::-webkit-scrollbar{width:5px}
+  .meals::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
+  .meal{flex:1 1 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 9px;display:flex;flex-direction:column;min-height:0;position:relative;cursor:help;outline:none;transition:border-color .15s}
+  .meal.snack{flex:.68 1 0}
+  .meal:hover,.meal:focus,.meal:focus-within{border-color:var(--accent);z-index:20}
+  .when{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2px}
+  .when b{color:var(--accent2);font-size:clamp(10.5px,.76vw,13.5px);font-variant-numeric:tabular-nums}
+  .when span{font-size:clamp(8.5px,.58vw,10.5px);color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+  .meal h3{font-size:clamp(11.5px,.86vw,15px);font-weight:700;margin-bottom:3px;line-height:1.25}
+  .meal ul{list-style:none;font-size:clamp(10px,.7vw,12.5px);color:#cfdcd5;line-height:1.32}
+  .meal li{padding-left:9px;position:relative;margin:1.5px 0}
+  .meal li:before{content:"•";position:absolute;left:0;color:var(--muted)}
+  .pairs{margin-top:auto;padding-top:5px;display:flex;flex-wrap:wrap;gap:3px}
+  .pairs span{font-size:clamp(8.5px,.57vw,10.5px);padding:1px 6px;border-radius:99px;color:var(--accent2);border:1px solid rgba(242,193,78,.4);background:rgba(242,193,78,.07)}
+
+  /* Hover benefit panel */
+  .benefit{position:absolute;left:-1px;right:-1px;top:-1px;min-height:calc(100% + 2px);border-radius:10px;padding:10px 11px;background:linear-gradient(160deg,#1f3a2f,#13241d);border:1px solid var(--accent);
+    opacity:0;visibility:hidden;transform:scale(.98);transition:opacity .16s,transform .16s,visibility .16s;z-index:25;pointer-events:none;
+    box-shadow:0 12px 32px rgba(0,0,0,.6)}
+  .meal.dinner .benefit{top:auto;bottom:-1px}
+  .meal:hover .benefit,.meal:focus .benefit,.meal:focus-within .benefit{opacity:1;visibility:visible;transform:scale(1);pointer-events:auto}
+  .benefit h4{font-size:clamp(9.5px,.64vw,11.5px);text-transform:uppercase;letter-spacing:.07em;color:var(--accent);margin-bottom:5px}
+  .benefit p{font-size:clamp(10.5px,.72vw,13px);color:#e6f1eb;line-height:1.42}
+
+  footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:5px 12px;border-top:1px solid var(--line);font-size:clamp(9px,.62vw,11.5px);color:var(--muted);flex-wrap:wrap}
+  footer b{color:var(--text)}
+  footer .brand{color:var(--accent);font-weight:700}
+
+  @media (max-width:900px){
+    html,body{height:auto;overflow:auto}
+    .grid{grid-template-columns:1fr}
+    .col{border-right:none;border-bottom:1px solid var(--line)}
+    .meals{overflow:visible}
+    .meal,.meal.snack{flex:none;min-height:150px}
+  }
+  @media print{
+    @page{size:A3 landscape;margin:6mm}
+    html,body{width:auto;height:auto;overflow:visible}
+    body{background:#fff;color:#111}
+    .meal,.head{background:#fff!important;border-color:#bbb}
+    .meal ul,.head h2,.head p,.meal h3{color:#111!important}
+    .meals{overflow:visible}
+    .benefit{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="grid" id="grid"></div>
+<footer>
+  <span class="brand">🌿 Longevity Protocol · hover any meal for benefits</span>
+  <span>⏰ <b>07:00–18:30</b> · walk 10–15 min post-meal · veg/vinegar → protein → carbs last</span>
+  <span>☕ <b>08:00</b> 250 ml calcium/LF milk · 🍵 <b>10:30</b> green tea + lemon · 🌰 2 Brazil nuts · pinch iodised salt</span>
+  <span>💊 <b>AM:</b> D3, creatine · <b>Pre-lunch:</b> psyllium · <b>20:30:</b> magnesium</span>
+</footer>
+
+<script>
+const days = [
+ {name:'Monday', theme:'Nitric Oxide', meals:[
+  {t:'07:00',k:'Breakfast',n:'Golden turmeric scramble',
+   i:['3 eggs + spinach + cherry tomatoes in EVOO','½ tsp turmeric + black pepper','2 slices rye sourdough, ½ avocado','1 tbsp pumpkin seeds'],
+   p:['Turmeric + pepper + fat','Tomato + EVOO'],
+   b:'About 35 g of protein to keep your muscle and keep blood sugar steady until lunch. Curcumin from turmeric is anti-inflammatory, and pepper and olive oil make it absorbable. Cooked tomato in olive oil gives you lycopene, linked to prostate protection. Egg yolks help you absorb the lutein in spinach, which protects your eyes, and give you about 450 mg of choline for liver and brain health.'},
+  {t:'12:30',k:'Lunch',n:'Nitrate power bowl + salmon',
+   i:['Rocket, spinach, roast beetroot','120 g canned salmon (with bones)','¾ cup cooled quinoa, walnuts, pumpkin seeds','Broccoli sprouts, pomegranate, lemon-EVOO'],
+   p:['Nitrate + vit C','Iron + lemon'],
+   b:'Beetroot and rocket are loaded with nitrate, which your body turns into nitric oxide. That relaxes your arteries and can lower systolic pressure by around 4–5 mmHg. Salmon gives you omega-3 for your heart, and its soft bones give you calcium and vitamin D together. Broccoli sprouts are the richest source of sulforaphane, which switches on your detox and anti-cancer pathways.'},
+  {t:'15:30',k:'Snack',n:'Yoghurt, berries & nuts',
+   i:['150 g lactose-free Greek yoghurt + berries','20 g almonds, 2 Brazil nuts','Hibiscus tea'],
+   p:['Probiotic + polyphenols'],
+   b:'Live yoghurt cultures feed your gut microbiome and add about 170 mg of calcium. Berry anthocyanins protect your blood vessels. Two Brazil nuts cover your whole day of selenium. Hibiscus tea has been shown in trials to lower blood pressure.'},
+  {t:'18:00',k:'Dinner',n:'Garlic-ginger chicken stir-fry',
+   i:['150 g chicken, shiitake, bok choy, capsicum','Broccoli steamed 3 min + mustard powder','¾ cup cooled-reheated brown rice','2 kiwifruit'],
+   p:['Broccoli + mustard','Garlic: crush, wait 10 min'],
+   b:'Lean protein to repair muscle overnight. Mustard powder adds back the enzyme that cooking destroys in broccoli, roughly quadrupling the anti-cancer sulforaphane you absorb. Crushed, rested garlic keeps its allicin, which is good for your arteries. Reheated, cooled rice has resistant starch for a smaller glucose spike. Kiwifruit give about 140 mg of vitamin C and help you sleep and lower blood pressure.'}
+ ]},
+ {name:'Tuesday', theme:'Fibre & Gut', meals:[
+  {t:'07:00',k:'Breakfast',n:'Beta-glucan overnight oats',
+   i:['60 g oats in lactose-free kefir + Greek yoghurt','Chia, ground flax, blueberries','Walnuts, pumpkin seeds, Ceylon cinnamon','2 boiled eggs on the side'],
+   p:['Probiotic + prebiotic'],
+   b:'Oat beta-glucan forms a gel in your gut that lowers LDL cholesterol and slows sugar absorption. Kefir provides many strains of live bacteria and the oats feed them. Together they build a healthier microbiome and lower inflammation. Ground flax gives you lignans, linked to cancer protection and lower blood pressure, plus plant omega-3. About 40 g of protein in total.'},
+  {t:'12:30',k:'Lunch',n:'Sardine smash + Greek salad',
+   i:['Salad first: tomato, cucumber, olives, onion, vinegar','1 tin sardines, lemon, capers, parsley','On 2 slices wholegrain sourdough + rocket'],
+   p:['Bones: calcium + vit D','Vinegar first'],
+   b:'Sardines are one of the healthiest foods in the sea. Each tin gives about 1.5 g of omega-3, about 350 mg of calcium from the soft bones, vitamin D, B12 and selenium, and they\'re low in mercury. Eating the vinegar salad first slows your stomach emptying and reduces the blood sugar rise from the bread by around 20–30%.'},
+  {t:'15:30',k:'Snack',n:'Dark choc & seeds',
+   i:['20 g 85% dark chocolate','25 g pumpkin seeds, 1 orange'],
+   p:['Seed iron + vit C'],
+   b:'Cocoa flavanols improve how flexible your arteries are and support blood flow. Pumpkin seeds give about 150 mg of magnesium and 2.5 mg of zinc, both important for insulin sensitivity and blood pressure. Vitamin C from the orange helps you absorb the seeds\' iron.'},
+  {t:'18:00',k:'Dinner',n:'Beef & mushroom ragù',
+   i:['50/50 lean beef + mushroom, garlic, rosemary','Passata simmered in EVOO 20+ min','1 cup al dente wholemeal pasta + zucchini','Rocket salad first · parmesan · 2 kiwifruit'],
+   p:['Heme iron + tomato','Cooked tomato + EVOO'],
+   b:'Lean beef gives you highly absorbable iron, zinc and B12. Mixing it 50/50 with mushrooms halves the red meat, which lowers bowel cancer risk, and adds ergothioneine, a longevity-linked antioxidant. Slow-cooked tomato in olive oil gives you plenty of lycopene. Pasta cooked al dente has a lower glycaemic index. Parmesan adds calcium and is naturally lactose-free.'}
+ ]},
+ {name:'Wednesday', theme:'Cancer Shield', meals:[
+  {t:'07:00',k:'Breakfast',n:'Smoked salmon & poached eggs',
+   i:['3 poached eggs, 60 g smoked salmon','½ avocado, dill, lemon on 2 slices rye','Kale sautéed in EVOO + garlic'],
+   p:['Kale + avocado fat'],
+   b:'A breakfast of about 40 g of protein and omega-3 that sets steady energy and appetite for the day. Eggs and salmon give you choline, vitamin D, B12 and selenium. Kale cooked in olive oil and eaten with avocado releases its fat-soluble vitamin K, beta-carotene and lutein. Vitamin K helps put calcium into bone rather than artery walls.'},
+  {t:'12:30',k:'Lunch',n:'Rainbow slaw + chicken',
+   i:['Red cabbage + kale, chopped & rested 40 min','Carrot, capsicum, sunflower seeds, sauerkraut','150 g rosemary-lemon chicken','Broccoli sprouts, tahini-lemon dressing'],
+   p:['Hack & hold','Rosemary cuts HCAs'],
+   b:'Today\'s strongest anti-cancer meal. Chopping cabbage and kale and letting them rest maximises their isothiocyanates. Broccoli sprouts multiply your sulforaphane. Red cabbage adds anthocyanins. Sauerkraut provides live cultures. A rosemary marinade cuts the cancer-causing compounds formed when chicken is cooked by up to 90%. Tahini adds calcium and healthy fats.'},
+  {t:'15:30',k:'Snack',n:'Blueberries, walnuts, matcha',
+   i:['1 cup blueberries, 30 g walnuts, 2 Brazil nuts','Matcha with lemon'],
+   p:['Tea + lemon'],
+   b:'Walnuts are the richest nut for plant omega-3 and improve how well your arteries dilate. Blueberries are linked to better memory and lower diabetes risk. Matcha gives you concentrated EGCG, and lemon helps it survive digestion so you absorb several times more.'},
+  {t:'18:00',k:'Dinner',n:'Golden turmeric fish curry',
+   i:['170 g white fish, cauliflower, spinach, tomato','Turmeric + pepper, light coconut milk','Fenugreek-free spices, bok choy','¾ cup cooled basmati · 2 kiwifruit'],
+   p:['Turmeric + pepper + fat','Iron + lime'],
+   b:'Lean fish gives you light, easily digested protein plus iodine and selenium for your thyroid. Turmeric with pepper and coconut fat makes curcumin absorbable, a powerful anti-inflammatory. Cauliflower and bok choy are cruciferous vegetables, and bok choy adds well-absorbed calcium. Lime helps you absorb the spinach\'s iron. Cooled basmati keeps the glucose rise gentle.'}
+ ]},
+ {name:'Thursday', theme:'Glucose Mastery', meals:[
+  {t:'07:00',k:'Breakfast',n:'Chia-berry protein pudding',
+   i:['3 tbsp chia in calcium oat milk','200 g lactose-free Greek yoghurt, hemp seeds','Raspberries, pomegranate, cacao nibs','2 boiled eggs'],
+   p:['Viscous fibre'],
+   b:'Chia swells into a gel that slows digestion, which flattens the morning blood sugar curve. Raspberries are among the highest-fibre fruits. About 45 g of protein plus about 500 mg of calcium from the oat milk and yoghurt. Hemp seeds add magnesium, zinc and plant omega-3. Pomegranate and cacao bring polyphenols for your arteries.'},
+  {t:'12:30',k:'Lunch',n:'Mackerel niçoise (no beans)',
+   i:['Lettuce, tomato, asparagus, olives, Dijon vinaigrette','120 g mackerel + 1 soft-boiled egg','200 g chilled baby potatoes (skin on)'],
+   p:['Resistant starch','Vinegar first'],
+   b:'Mackerel is one of the richest sources of omega-3 and vitamin D, which lower triglycerides and protect against heart attack. Potatoes cooked then chilled form resistant starch, which feeds butyrate-producing gut bacteria and gives a smaller glucose spike. With their skins on, potatoes are a potassium powerhouse for blood pressure. Asparagus adds folate and prebiotic fibre.'},
+  {t:'15:30',k:'Snack',n:'Veg sticks & baba ghanoush',
+   i:['Carrot, capsicum, cucumber','3 tbsp baba ghanoush, 2 Brazil nuts','20 g almonds'],
+   p:['Carrot + tahini fat'],
+   b:'Crunchy, low-sugar vegetables give you fibre, vitamin C and beta-carotene, and the tahini fat in the dip helps you absorb the carotene. Baba ghanoush replaces legume-based hummus. Almonds add vitamin E and magnesium. Brazil nuts provide your selenium.'},
+  {t:'18:00',k:'Dinner',n:'Lemon-rosemary roast chicken',
+   i:['170 g chicken thigh, lemon, rosemary, garlic','Turmeric-pepper roast cauliflower','Rocket, beetroot, orange & walnut salad','¾ cup pearl barley · 2 kiwifruit'],
+   p:['Turmeric + pepper','Beetroot + orange'],
+   b:'Barley is the highest-beta-glucan grain, which lowers LDL cholesterol and the next morning\'s blood sugar (the "second-meal effect"). Chicken thigh gives more zinc and iron than breast. Beetroot and rocket add nitrate, and the orange\'s vitamin C pushes it towards blood-vessel-relaxing nitric oxide. Cauliflower plus turmeric adds an anti-cancer, anti-inflammatory side.'}
+ ]},
+ {name:'Friday', theme:'Ocean Minerals', meals:[
+  {t:'07:00',k:'Breakfast',n:'Spiced shakshuka',
+   i:['3 eggs in tomato, capsicum, onion, garlic','Cumin, paprika, turmeric + pepper, EVOO','Spinach, parsley, 2 slices sourdough'],
+   p:['Cooked tomato + EVOO','Iron + capsicum'],
+   b:'Slow-simmered tomato in olive oil is one of the best lycopene sources, which protects the prostate and heart. Red capsicum has more vitamin C than an orange, which boosts iron absorption from the spinach. Turmeric, cumin and paprika are anti-inflammatory polyphenols. Eggs give you high-quality protein and choline.'},
+  {t:'12:30',k:'Lunch',n:'Prawn poke bowl',
+   i:['Cucumber-wakame salad in rice vinegar first','180 g prawns, ½ avocado, red cabbage, carrot','Kimchi, pickled ginger, sesame, nori strips','1 cup cooled brown rice'],
+   p:['Iodine + selenium','Resistant starch'],
+   b:'Your iodine and selenium meal. Seaweed and prawns support thyroid hormone production and metabolism. Kimchi provides live lactobacilli for gut health. Avocado gives you potassium and healthy fats, and helps you absorb the carrot\'s beta-carotene. Vinegar first and cooled rice keep your glucose response low.'},
+  {t:'15:30',k:'Snack',n:'Kefir berry bowl',
+   i:['250 ml lactose-free kefir, strawberries','Ground flax, 20 g almonds, 2 Brazil nuts'],
+   p:['Probiotic + fibre'],
+   b:'Kefir is the most microbe-rich fermented food, with about 300 mg of calcium. Strawberries add vitamin C and polyphenols. Flax adds lignans and fibre for your gut and heart.'},
+  {t:'18:00',k:'Dinner',n:'Oysters, barramundi & salsa verde',
+   i:['6 oysters with lemon to start','170 g barramundi pan-cooked in EVOO','Broccolini + toasted mustard seeds, salsa verde','Roast sweet potato wedges · 2 kiwifruit'],
+   p:['Broccolini + mustard','Oysters: zinc'],
+   b:'Six oysters give you about 30–40 mg of zinc, covering your week\'s top-up, plus B12, copper and iodine. Zinc supports testosterone, immunity and insulin storage. Barramundi is lean protein with omega-3. Mustard seeds unlock the broccolini\'s sulforaphane. Parsley salsa verde gives you vitamin K and C. Sweet potato with its skin adds potassium and beta-carotene.'}
+ ]},
+ {name:'Saturday', theme:'Mediterranean Feast', meals:[
+  {t:'07:30',k:'Breakfast',n:'Longevity big breakfast',
+   i:['3 eggs, sun-exposed garlic mushrooms','Spinach + lemon, grilled tomato + EVOO','½ avocado, sauerkraut, 2 slices rye'],
+   p:['Sunlit mushrooms (vit D)','Tomato + EVOO'],
+   b:'Mushrooms left in the sun for 30 minutes make their own vitamin D, and they\'re the top food source of ergothioneine, an antioxidant linked to healthy ageing. Sauerkraut adds live cultures. Lemon helps you absorb the spinach\'s iron, and olive oil helps you absorb the tomato\'s lycopene. A big, protein-rich start for an active weekend.'},
+  {t:'12:30',k:'Lunch',n:'Kale, barley & chicken minestrone',
+   i:['Leek, carrot, celery, garlic in EVOO','Tomato, zucchini, kale, pearl barley','150 g chicken, parmesan rind (no beans)','EVOO swirl + pesto, 1 slice sourdough'],
+   p:['Kale + EVOO'],
+   b:'A Mediterranean bowl with a large variety of plants, one of the strongest predictors of a healthy gut. Barley lowers cholesterol. Leek and garlic are prebiotics and alliums, linked to lower stomach and bowel cancer risk. Kale cooked in olive oil releases vitamins A and K. Made with low-salt stock, it\'s high in potassium and low in sodium, which is good for blood pressure.'},
+  {t:'15:30',k:'Snack',n:'Strawberries, yoghurt & dark choc',
+   i:['1 cup strawberries + 150 g lactose-free yoghurt','20 g 85% chocolate, 2 Brazil nuts','Hibiscus tea'],
+   p:['Flavanols + vit C'],
+   b:'Cocoa flavanols and hibiscus both lower blood pressure in trials. Strawberries add vitamin C and improve insulin response. Yoghurt adds calcium and live cultures. It feels like dessert but works for your arteries.'},
+  {t:'18:00',k:'Dinner',n:'Ocean trout & beetroot',
+   i:['170 g crispy-skin ocean trout','Roast beetroot, carrot, red onion in EVOO','Quinoa tabbouleh: parsley, mint, lemon','2 kiwifruit'],
+   p:['Iron + lemon','Carrot + EVOO'],
+   b:'Ocean trout has about 2 g of omega-3, the fats that cut heart attack risk and support brain health. Roast beetroot gives nitrate for your arteries. Quinoa is a complete plant protein with magnesium and iron, and lemon and parsley make that iron absorbable. Red onion adds quercetin, an anti-inflammatory flavonoid.'}
+ ]},
+ {name:'Sunday', theme:'Big Lunch & Prep', meals:[
+  {t:'07:30',k:'Breakfast',n:'Muesli protein bowl',
+   i:['250 g lactose-free Greek yoghurt','50 g homemade muesli (no sugar)','Blueberries, ground flax, pumpkin seeds','2 boiled eggs'],
+   p:['Probiotic + prebiotic'],
+   b:'About 45 g of protein and about 300 mg of calcium to start the day. Oats, nuts and seeds give you beta-glucan, magnesium, zinc and vitamin E. Blueberries and flax add polyphenols and lignans. Homemade muesli without sugar keeps the glucose curve low.'},
+  {t:'12:30',k:'Lunch',n:'Sunday roast lamb',
+   i:['Leaf salad + vinaigrette first','150 g lean lamb, garlic, rosemary, lemon','Roast pumpkin + Brussels sprouts + mustard','Steamed greens, salsa verde'],
+   p:['Brussels + mustard','Iron + parsley'],
+   b:'Your biggest meal at midday, when insulin sensitivity is higher than in the evening. Lean lamb gives you plenty of zinc, iron and B12. Brussels sprouts with mustard maximise sulforaphane. Pumpkin gives you beta-carotene, absorbed with the olive oil. A rosemary-garlic marinade reduces the harmful compounds roasting creates. Vinegar and salad first blunt the glucose rise.'},
+  {t:'15:30',k:'Snack',n:'Orange, kefir & nuts',
+   i:['1 orange, 30 g walnuts + almonds, 2 Brazil nuts','200 ml lactose-free kefir','Green tea with lemon'],
+   p:['Tea + lemon'],
+   b:'Nuts are linked to about 20% lower heart disease and overall mortality in large studies. Kefir adds calcium and live cultures. The orange gives you vitamin C and flavonoids that support blood vessels.'},
+  {t:'18:00',k:'Dinner',n:'Spanish tortilla & salad (light)',
+   i:['3-egg tortilla, cooled potato, onion, EVOO','Rocket, fennel, red cabbage, sprouts','2 kiwifruit','🍲 Prep: grains, potatoes, beetroot, oats'],
+   p:['Resistant starch','Greens + EVOO'],
+   b:'A light, early dinner, which helps your blood pressure dip overnight and helps you sleep. Cooled potato gives resistant starch for gut bacteria. Rocket, red cabbage and broccoli sprouts finish the week with nitrate and sulforaphane. Kiwifruit help you sleep and give vitamin C. Batch-cooking tonight makes the whole week easy to stick to.'}
+ ]}
+];
+
+const grid = document.getElementById('grid');
+const today = (new Date().getDay()+6)%7;
+grid.innerHTML = days.map((d,idx)=>`
+  <div class="col${idx===today?' today':''}">
+    <div class="head"><h2>${d.name}</h2><p>${d.theme}</p></div>
+    <div class="meals">${d.meals.map(m=>`
+      <div class="meal${m.k==='Snack'?' snack':m.k==='Dinner'?' dinner':''}" tabindex="0">
+        <div class="when"><b>${m.t}</b><span>${m.k}</span></div>
+        <h3>${m.n}</h3>
+        <ul>${m.i.map(x=>`<li>${x}</li>`).join('')}</ul>
+        ${m.p.length?`<div class="pairs">${m.p.map(x=>`<span>🔗 ${x}</span>`).join('')}</div>`:''}
+        <div class="benefit"><h4>✨ ${m.n}: what you get</h4><p>${m.b}</p></div>
+      </div>`).join('')}
+    </div>
+  </div>`).join('');
+</script>
+</body>
+</html>
